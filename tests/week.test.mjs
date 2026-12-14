@@ -73,3 +73,9 @@ test('cooks cover days; keep times, fresh-only and freeze checks', () => {
   assert.deepEqual(hs12.tooLong, ['honey-soy-chicken']);  // rice: 2 days at most
   assert.equal(days[7].meals.length, 1);  // day 8 is outside the board
 });
+
+test('parsePlan drops anything that is not a slug and clamps servings', () => {
+  const plan = parsePlan('d1=chicken-fajitas:1e6,"><img onerror%3Dx>:2,pisto-with-eggs:2.4&d2=x:0');
+  assert.deepEqual(plan.cooks[1], [{ slug: 'chicken-fajitas', servings: 24 }, { slug: 'pisto-with-eggs', servings: 2 }]);
+  assert.deepEqual(plan.cooks[2], [{ slug: 'x', servings: 1 }]);
+});

@@ -4,6 +4,9 @@ import { keepsDays } from './packs.js';
 
 export const DAYS = 7;
 export const PER_DAY = 4;
+export const SLUG = /^[a-z0-9-]+$/;
+export const MAX_SERVINGS = 24;
+export const clampServings = n => Math.max(1, Math.min(MAX_SERVINGS, Math.round(+n) || 1));
 
 // 'd1=chicken-fajitas:5,honey-soy-chicken&d3=x' <-> {cooks: {1: [{slug, servings}]}}
 export function parsePlan(query) {
@@ -12,10 +15,9 @@ export function parsePlan(query) {
     const [k, v = ''] = part.split('=');
     const m = /^d([1-7])$/.exec(k);
     if (m && v) {
-      plan.cooks[+m[1]] = decodeURIComponent(v).split(',').filter(Boolean).map(x => {
-        const [slug, n] = x.split(':');
-        return { slug, servings: n ? Math.max(1, Math.min(24, +n || 0)) : null };
-      });
+      // the router has already decoded the hash; anything that isn't a plain slug is dropped (it ends up in links)
+      plan.cooks[+m[1]] = v.split(',').map(x => x.split(':')).filter(([slug]) => SLUG.test(slug))
+        .map(([slug, n]) => ({ slug, servings: n ? clampServings(n) : null }));
     }
   }
   return plan;

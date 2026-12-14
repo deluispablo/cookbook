@@ -72,7 +72,9 @@ A personal cookbook. The cook lives in Melbourne, VIC, Australia, has a **gas st
 - Run it locally: `python3 -m http.server` in the repo root, then open `http://localhost:8000/site/`. It reads the Markdown and CSVs live: edit, reload.
 - English by default; the EN/ES switch appears when a recipe has a Spanish file and the choice is remembered in the browser.
 - Installable on a phone (`site/manifest.webmanifest`, icons in `site/icons/`) and usable offline: `site/sw.js` caches the pages, every recipe in `recipes/README.md` and the CSVs at install, and serves the network first with the cache as fallback, so edits show on the next load with a connection. A new top-level file the page needs goes into `SHELL` in `sw.js`.
-- Planned: public on GitHub Pages.
+- Every view is built from the same pieces in `site/app.js`: `pageHead` (back link to where you came from, language switch, title), `actions`/`btn` (the action buttons), `stepper` (servings), `facts`/`card` (recipe facts and recipe cards), `line` (an ingredient, with a tick box in shopping lists), `tiles` and `kv`. Data comes from `loadBook()` (numbers from the English files, titles from the chosen language). A new view reuses these, so the same thing looks the same everywhere.
+- Anything taken from the URL is checked before it is used: slugs must match `SLUG` and servings go through `clampServings` (`site/week.js`).
+- Public on GitHub Pages: https://deluispablo.github.io/cookbook/site/.
 
 ## Cook together
 

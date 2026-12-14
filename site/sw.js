@@ -1,6 +1,6 @@
 // Offline support: every page, recipe and data file is cached at install and refreshed on each visit.
 // Network first, so edits show as soon as there is a connection; the cache answers when there is none.
-const CACHE = 'cookbook-v3';
+const CACHE = 'cookbook-v4';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'parse.js', 'units.js', 'packs.js', 'nutrition.js', 'week.js',
   'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   '../recipes/README.md', '../data/ingredients.csv', '../data/purchases.csv', '../data/fx.csv'];
@@ -11,7 +11,7 @@ self.addEventListener('install', e => e.waitUntil((async () => {
   // every recipe listed in the index, English and Spanish
   const index = await (await fetch('../recipes/README.md')).text();
   const files = [...index.matchAll(/\]\(([^)]+\.md)\)/g)].map(m => '../recipes/' + m[1]);
-  await cache.addAll([...new Set(files)]);
+  await Promise.all([...new Set(files)].map(f => cache.add(f).catch(() => {})));  // one missing file must not block the rest
   await self.skipWaiting();
 })()));
 
