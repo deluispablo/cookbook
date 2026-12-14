@@ -1,0 +1,147 @@
+<!--
+Recipe card template for the chat. Filled in with beef-mince-fajitas as the worked example.
+How to use:
+- Copy everything below this comment, translate the visible text to Spanish for the cook, and drop this comment.
+- Quantities: <span data-g="BASE">BASE</span> scales linearly (data-r = rounding step, default 5);
+  <span data-ud="BASE">BASE</span> shows unit counts as fractions (¼ ½ ¾); <span data-oil> uses the oil rule.
+- Timers: <div class="tmr" data-id="sN" data-s="SECONDS"></div>. render() resets the ones whose time depends on servings.
+- Nutrition and cost: set N to the per-serving row of calc.py (cost, kcal, protein, carbs, sugars, fat, sat_fat, fibre, sodium_mg).
+  %DI uses the FSANZ reference values (8700 kJ diet). Total cost = N.cost x people.
+- Batch pills (.b3/.b4), batch sentences (.tv3/.tv4), tortilla batches (.tt8) and total time (#tot)
+  come from the recipe's "## Scaling" rules: edit render() to match each recipe.
+-->
+<h2 class="sr-only">Beef mince fajitas with cheese for a gas stove, with a servings selector that rescales ingredients, batches and times, and a timer and tip on every step.</h2>
+<style>
+.rc{background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;overflow:hidden;margin:1rem 0}
+.bd{padding:1.25rem 1.5rem}
+.sec{font-size:13px;color:var(--text-secondary);margin:1.5rem 0 .5rem;font-weight:500}
+.ing{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 12px;font-size:15px;line-height:1.6}
+.q{font-family:var(--font-mono);font-size:13px;color:var(--text-secondary);text-align:right;padding-top:2px}
+.st{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-top:0.5px solid var(--border);align-items:start}
+.n{width:26px;height:26px;border-radius:50%;background:var(--bg-neutral);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;border-radius:var(--radius);padding:2px 8px;margin-left:8px;background:var(--bg-neutral);color:var(--text-secondary)}
+.hi{background:var(--bg-danger);color:var(--text-danger)}.me{background:var(--bg-warning);color:var(--text-warning)}.bt{background:var(--bg-accent);color:var(--text-accent)}
+.tmr{display:flex;align-items:center;gap:6px}
+.tmr .t{font-family:var(--font-mono);font-size:18px;font-weight:500;min-width:58px;text-align:right}
+.tmr button,.sel button{width:34px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+.done .t{color:var(--text-success)}.run .t{color:var(--text-accent)}
+.nt{font-size:14px;line-height:1.6;margin:0;padding-left:1.1rem}
+.st p{margin:4px 0 0;font-size:15px;line-height:1.6}
+.tip{display:flex;gap:6px;margin-top:8px;padding:6px 10px;background:var(--bg-neutral);border-radius:var(--radius);font-size:13px;line-height:1.5;color:var(--text-secondary)}
+.tip i{font-size:16px;margin-top:1px}
+.nut{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.nut div{background:var(--bg-neutral);border-radius:var(--radius);padding:8px 10px}
+.nut .l{font-size:12px;color:var(--text-secondary)}.nut .v{font-size:17px;font-weight:500}.nut .s{font-size:12px;color:var(--text-secondary)}.nut .w{color:var(--text-warning)}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:12px 0 6px}
+.sel{display:flex;align-items:center;gap:10px;margin-top:16px;padding:10px 12px;background:var(--bg-neutral);border-radius:var(--radius)}
+</style>
+<div class="rc">
+<div class="bd">
+<h1 style="margin:0 0 4px">Beef mince fajitas</h1>
+<p style="margin:0;font-size:15px;color:var(--text-secondary)">Beef mince with capsicum and onion, taco-style seasoning, in flour tortillas with cheese.</p>
+<div style="display:flex;gap:8px;margin-top:12px">
+<span class="pill" style="margin:0"><i class="ti ti-clock" aria-hidden="true"></i><span id="tot">30</span> min</span>
+<span class="pill" style="margin:0"><i class="ti ti-flame" aria-hidden="true"></i>Gas stove</span>
+</div>
+<div class="sel">
+<i class="ti ti-users" style="font-size:18px" aria-hidden="true"></i>
+<span style="font-size:14px">People</span>
+<button id="dec" aria-label="One person fewer"><i class="ti ti-minus" aria-hidden="true"></i></button>
+<span id="nlab" aria-live="polite" style="font-size:18px;font-weight:500;min-width:24px;text-align:center">4</span>
+<button id="inc" aria-label="One person more"><i class="ti ti-plus" aria-hidden="true"></i></button>
+<span style="font-size:12px;color:var(--text-secondary);margin-left:auto">Base servings: 4</span>
+</div>
+
+<p class="sec">Ingredients</p>
+<div class="ing">
+<span class="q"><span data-g="500">500</span> g</span><span>Beef mince, regular</span>
+<span class="q"><span data-g="330">330</span> g</span><span>Mixed capsicum (<span data-ud="2">2</span>), cut in strips</span>
+<span class="q"><span data-g="180">180</span> g</span><span>Brown onion (<span data-ud="1">1</span>), sliced</span>
+<span class="q"><span data-g="10" data-r="1">10</span> g</span><span>Garlic (<span data-ud="2">2</span> cloves), minced</span>
+<span class="q"><span data-oil>10</span> ml</span><span>Canola oil</span>
+<span class="q"><span data-g="30" data-r="1">30</span> g</span><span>Old El Paso taco spice mix (<span data-ud="1">1</span> sachet)</span>
+<span class="q"><span data-g="180">180</span> ml</span><span>Water</span>
+<span class="q"><span data-g="320" data-r="10">320</span> g</span><span>Old El Paso flour tortillas (<span data-ud="8">8</span>)</span>
+<span class="q"><span data-g="60">60</span> g</span><span>Old El Paso taco sauce, hot</span>
+<span class="q"><span data-g="60">60</span> g</span><span>Grated cheese</span>
+</div>
+
+<p class="sec">Nutrition and cost per serving</p>
+<div class="nut" id="nut"></div>
+<div class="bar" id="bar"></div>
+<div id="barl" style="font-size:12px;color:var(--text-secondary)"></div>
+<p style="font-size:12px;color:var(--text-muted);margin:6px 0 0">Coles online prices (Melbourne 3000), 14/12/2026. %DI = share of the daily intake for an average adult (8700 kJ).</p>
+
+<p class="sec">Steps</p>
+<div>
+<div class="st"><span class="n">1</span><div><div style="font-weight:500">Prep everything</div><p>Take the <span data-g="500">500</span> g of mince out of the fridge 20 min before. Cut the <span data-g="330">330</span> g of capsicum into strips, slice the <span data-g="180">180</span> g of onion and mince the <span data-g="10" data-r="1">10</span> g of garlic.</p><div class="tip"><i class="ti ti-bulb" aria-hidden="true"></i><span>Cold meat cools the pan and stews instead of browning. Have everything cut before lighting the stove: the steps follow each other quickly.</span></div></div><div></div></div>
+<div class="st"><span class="n">2</span><div><div style="font-weight:500">Heat the pan<span class="pill hi"><i class="ti ti-flame" aria-hidden="true"></i>High flame</span></div><p>Heat a large frying pan with the <span data-oil>10</span> ml of oil until it shimmers. A drop of water should sizzle and evaporate.</p><div class="tip"><i class="ti ti-bulb" aria-hidden="true"></i><span>The flame must not lick up the sides of the pan. With a thin pan, go one notch lower and add 1 min to step 3.</span></div></div><div class="tmr" data-id="s2" data-s="60"></div></div>
+<div class="st"><span class="n">3</span><div><div style="font-weight:500">Sauté the vegetables<span class="pill hi"><i class="ti ti-flame" aria-hidden="true"></i>High flame</span><span class="pill bt b3" style="display:none">2 batches</span></div><p>Add the <span data-g="180">180</span> g of onion and the <span data-g="330">330</span> g of capsicum, stirring every minute.<span class="tv3"></span> They are done when the onion is translucent with golden edges and the capsicum tender but firm; move them to a plate.</p><div class="tip"><i class="ti ti-bulb" aria-hidden="true"></i><span>If the capsicum is still hard when the timer ends, give it 2 more min. Don't cover or overfill the pan: it steams instead of browning.</span></div></div><div class="tmr" data-id="s3" data-s="480"></div></div>
+<div class="st"><span class="n">4</span><div><div style="font-weight:500">Brown the mince<span class="pill hi"><i class="ti ti-flame" aria-hidden="true"></i>High flame</span><span class="pill bt b4" style="display:none">2 batches</span></div><p>In the already very hot pan, spread the <span data-g="500">500</span> g of mince and leave it alone for the first minute so it browns. Then break it up with the spoon until no pink remains.<span class="tv4"></span></p><div class="tip"><i class="ti ti-bulb" aria-hidden="true"></i><span>If it releases a lot of fat, tilt the pan and spoon it off before continuing.</span></div></div><div class="tmr" data-id="s4" data-s="180"></div></div>
+<div class="st"><span class="n">5</span><div><div style="font-weight:500">Add the garlic<span class="pill me"><i class="ti ti-flame" aria-hidden="true"></i>Medium flame</span></div><p>Lower to a medium flame, add the <span data-g="10" data-r="1">10</span> g of garlic and stir constantly until fragrant.</p><div class="tip"><i class="ti ti-bulb" aria-hidden="true"></i><span>Minced garlic burns in 15–30 s and turns bitter. Have the seasoning and water at hand to add as soon as the timer goes off.</span></div></div><div class="tmr" data-id="s5" data-s="30"></div></div>
+<div class="st"><span class="n">6</span><div><div style="font-weight:500">Season the mince<span class="pill me"><i class="ti ti-flame" aria-hidden="true"></i>Medium flame</span></div><p>Add the <span data-g="30" data-r="1">30</span> g of seasoning and the <span data-g="180">180</span> ml of water. Stir until the sauce thickens and coats the meat.</p><div class="tip"><i class="ti ti-bulb" aria-hidden="true"></i><span>If it is still runny when the timer ends, give it 1 more min.</span></div></div><div class="tmr" data-id="s6" data-s="120"></div></div>
+<div class="st"><span class="n">7</span><div><div style="font-weight:500">Combine<span class="pill me"><i class="ti ti-flame" aria-hidden="true"></i>Medium flame</span></div><p>Return the <span data-g="510">510</span> g of vegetables to the pan and mix with the meat. Then turn off the heat.</p><div class="tip"><i class="ti ti-bulb" aria-hidden="true"></i><span>For meltier cheese, scatter the <span data-g="60">60</span> g of cheese over the meat now and cover the pan for 1 min with the heat off.</span></div></div><div class="tmr" data-id="s7" data-s="60"></div></div>
+<div class="st"><span class="n">8</span><div><div style="font-weight:500">Warm the tortillas<span class="pill"><i class="ti ti-microwave" aria-hidden="true"></i>Microwave</span></div><p>Warm the <span data-ud="8">8</span> tortillas (<span data-g="320" data-r="10">320</span> g) on high in <span class="tt8">2 batches</span> of up to 4, on a plate under damp paper towel.</p><div class="tip"><i class="ti ti-bulb" aria-hidden="true"></i><span>No microwave: dry pan on medium flame, about 20 s per side. Straight on the flame: 5–10 s per side with tongs, over a low flame.</span></div></div><div class="tmr" data-id="s8" data-s="30"></div></div>
+<div class="st"><span class="n">9</span><div><div style="font-weight:500">Serve</div><p>Fill 2 tortillas per person with the hot filling. Top each serving with 15 g of grated cheese so it melts (<span data-g="60">60</span> g total) and finish with 15 g of sauce per serving (<span data-g="60">60</span> g total).</p><div class="tip"><i class="ti ti-bulb" aria-hidden="true"></i><span>Leftover filling keeps 3 days in the fridge. Store tortillas and cheese separately.</span></div></div><div></div></div>
+</div>
+
+<p class="sec">Variations and substitutions</p>
+<ul class="nt">
+<li>Less fat: lean or extra-lean mince, or half the cheese.</li>
+<li>More veg: the whole capsicum pack (500 g for 4), with a 10 min sauté in step 3.</li>
+<li>No seasoning sachet (for 4): 1 tsp cumin, 1 tsp paprika, 1 tsp chilli powder, ½ tsp garlic powder, ½ tsp oregano and ½ tsp salt.</li>
+<li>Other meat: chicken or pork mince, same amount and times.</li>
+<li>Low carb: iceberg lettuce leaves instead of the tortillas.</li>
+</ul>
+</div>
+</div>
+<script>
+const B=4;let n=4;
+const N={cost:5.56,kcal:706,protein:35.6,carbs:56.7,sugars:8.4,fat:36.6,sat_fat:16.3,fibre:5.6,sodium_mg:1218};
+const DI={kcal:2079,protein:50,carbs:310,sugars:90,fat:70,sat_fat:24,fibre:30,sodium_mg:2300};
+function nut(){
+  const di=k=>Math.round(N[k]/DI[k]*100),tile=(l,v,s,w)=>`<div><div class="l">${l}</div><div class="v">${v}</div><div class="s${w?' w':''}">${s}</div></div>`;
+  const rows=[['Energy',Math.round(N.kcal)+' kcal','kcal'],['Protein',N.protein+' g','protein'],['Carbs',N.carbs+' g','carbs'],['Sugars',N.sugars+' g','sugars'],['Fat',N.fat+' g','fat'],['Sat. fat',N.sat_fat+' g','sat_fat'],['Fibre',N.fibre+' g','fibre'],['Sodium',Math.round(N.sodium_mg)+' mg','sodium_mg']];
+  document.getElementById('nut').innerHTML=tile('Cost per serving','$'+N.cost.toFixed(2),'total $'+(N.cost*n).toFixed(2)+' for '+n)+rows.map(([l,v,k])=>tile(l,v,di(k)+'% DI',di(k)>=50)).join('');
+  const e=[['Protein',N.protein*4,'#1D9E75'],['Carbs',N.carbs*4,'#7F77DD'],['Fat',N.fat*9,'#D85A30']],s=e.reduce((a,x)=>a+x[1],0);
+  document.getElementById('bar').innerHTML=e.map(x=>`<div style="width:${x[1]/s*100}%;background:${x[2]}"></div>`).join('');
+  document.getElementById('barl').innerHTML='Calories from: '+e.map(x=>`<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${x[2]};margin:0 4px 0 6px"></span>${x[0].toLowerCase()} ${Math.round(x[1]/s*100)}%`).join('');
+}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const fr=x=>{const q=Math.round(x*4)/4,w=Math.floor(q),f=['','¼','½','¾'][Math.round((q-w)*4)];return ((w||'')+f)||'0';};
+let ac;
+function beep(){try{ac=ac||new AudioContext();[0,0.35,0.7].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(0.25,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+d+0.3);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+0.3);});}catch(e){}}
+const T={};
+document.querySelectorAll('.tmr').forEach(el=>{
+  const o={total:+el.dataset.s,left:+el.dataset.s,iv:null,end:0};
+  el.innerHTML='<span class="t" aria-live="polite"></span><button aria-label="Start timer"><i class="ti ti-player-play" aria-hidden="true"></i></button><button aria-label="Reset timer"><i class="ti ti-refresh" aria-hidden="true"></i></button>';
+  const [t,play,rst]=[el.querySelector('.t'),...el.querySelectorAll('button')];
+  o.draw=()=>{t.textContent=o.left>0?fmt(o.left):'Done';play.innerHTML='<i class="ti ti-player-'+(o.iv?'pause':'play')+'" aria-hidden="true"></i>';play.setAttribute('aria-label',o.iv?'Pause timer':'Start timer');el.classList.toggle('run',!!o.iv);el.classList.toggle('done',o.left<=0);};
+  o.stop=()=>{clearInterval(o.iv);o.iv=null;};
+  o.set=s=>{o.stop();o.total=s;o.left=s;o.draw();};
+  play.onclick=()=>{try{ac=ac||new AudioContext();if(ac.state==='suspended')ac.resume();}catch(e){}
+    if(o.iv){o.stop();}else{if(o.left<=0)o.left=o.total;o.end=Date.now()+o.left*1000;o.iv=setInterval(()=>{o.left=Math.max(0,Math.round((o.end-Date.now())/1000));if(o.left<=0){o.stop();beep();}o.draw();},250);}o.draw();};
+  rst.onclick=()=>o.set(o.total);
+  o.draw();T[el.dataset.id]=o;
+});
+function render(){
+  const k=n/B;
+  document.getElementById('nlab').textContent=n;
+  document.querySelectorAll('[data-g]').forEach(e=>{const r=+e.dataset.r||5;e.textContent=Math.max(r,Math.round(+e.dataset.g*k/r)*r);});
+  document.querySelectorAll('[data-ud]').forEach(e=>{e.textContent=fr(+e.dataset.ud*k);});
+  document.querySelectorAll('[data-oil]').forEach(e=>{e.textContent=n<=4?10:15;});
+  const tv=510*k>600?2:1,t3=n<=2?360:480,tm=500*k>500?2:1,t6=n>4?180:120,tt=Math.ceil(2*n/4);
+  T.s3.set(t3);T.s6.set(t6);
+  document.querySelectorAll('.b3').forEach(e=>e.style.display=tv>1?'':'none');
+  document.querySelectorAll('.b4').forEach(e=>e.style.display=tm>1?'':'none');
+  document.querySelector('.tv3').textContent=tv>1?' With this much veg, work in 2 batches: sauté half, move it out and repeat (timer per batch).':'';
+  document.querySelector('.tv4').textContent=tm>1?' With this much meat, work in 2 batches: brown half, move it out, let the pan recover heat for 1 min and repeat (timer per batch).':'';
+  document.querySelector('.tt8').textContent=tt+(tt>1?' batches':' batch');
+  const tot=10+1+t3*tv/60+3*tm+(tm>1?1:0)+0.5+t6/60+1+0.5*tt;
+  document.getElementById('tot').textContent=Math.ceil(tot/5)*5;
+  nut();
+}
+document.getElementById('dec').onclick=()=>{if(n>1){n--;render();}};
+document.getElementById('inc').onclick=()=>{if(n<12){n++;render();}};
+render();
+</script>

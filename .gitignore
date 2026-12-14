@@ -1,0 +1,4 @@
+# Receipt photos show card digits and transaction codes: keep them local only.
+receipts/
+.DS_Store
+__pycache__/
