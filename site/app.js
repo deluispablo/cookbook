@@ -1,6 +1,6 @@
 import { parseRecipe, scaleText, parseCSV, parseIndex, inline } from './parse.js';
 import { useIngredients, aggregate, packs, keepsDays, isPerishable, stove, rank, bump, KITCHEN } from './packs.js';
-import { perServing, blend, summary, suggest, PROTEIN, WEEK } from './nutrition.js';
+import { perServing, blend, summary, suggest, PROTEIN, WEEK, MACROS, macrosOf, withoutOptional } from './nutrition.js';
 import { parsePlan, formatPlan, layout, SLUG, clampServings } from './week.js';
 import { approx, annotate } from './units.js';
 
@@ -25,7 +25,7 @@ const T = {
     nextShort: { good: 'Keeps', ok: 'With tips', poor: 'Eat fresh' },
     nextDay: { good: 'Great next day', ok: 'Next day, with tips', poor: 'Best eaten fresh' },
     leftovers: 'Leftovers and next day', keeps: 'Keeps', reheat: 'Reheat', pack: 'Pack',
-    together: 'Cook together',
+    together: 'Cook together', optional: 'Optional', withOptional: 'Include the optional extras',
     pickFirst: 'Start with a recipe', cooking: 'Cooking', goesWith: 'Goes with', noShared: 'No shared perishables',
     shares: 'shares', usesUp: 'uses up open packs', opens: (x, g) => `${x}: opens a pack, ${g} g left`,
     add: 'Add', remove: 'Remove', stove: 'Stove',
@@ -57,7 +57,7 @@ const T = {
     nextShort: { good: 'Aguanta', ok: 'Con trucos', poor: 'Recién hecha' },
     nextDay: { good: 'Aguanta al día siguiente', ok: 'Al día siguiente, con trucos', poor: 'Mejor recién hecha' },
     leftovers: 'Sobras y día siguiente', keeps: 'Se conserva', reheat: 'Recalentar', pack: 'Llevar',
-    together: 'Cocinar a la vez',
+    together: 'Cocinar a la vez', optional: 'Opcional', withOptional: 'Incluir los opcionales',
     pickFirst: 'Empieza por una receta', cooking: 'Vas a cocinar', goesWith: 'Combina con', noShared: 'Sin perecederos en común',
     shares: 'comparte', usesUp: 'aprovecha paquetes abiertos', opens: (x, g) => `${x}: abre un paquete, sobran ${g} g`,
     add: 'Añadir', remove: 'Quitar', stove: 'Fuegos',
@@ -381,20 +381,33 @@ function bindTimers(t) {
 
 // ---- recipe ----
 const servingsOf = {};  // servings chosen per recipe, kept across views and a language switch
+// optional extras are in unless the cook switched them off for that recipe (kept in the browser)
+const optOn = slug => (store('cookbook-opt') || {})[slug] !== false;
+const cookable = (slug, r) => (optOn(slug) ? r : withoutOptional(r));
 async function recipe(slug) {
   const book = await loadBook();
   const x = book.bySlug[slug];
   if (!x) throw new Error(`recipes/${slug}.md`);
-  const r = x.loc, l = x.l, t = T[l], names = book.names;
+  const full = x.loc, l = x.l, t = T[l], names = book.names;
+  const opts = full.ingredients.filter(i => i.optional), on = optOn(slug);
+  const r = cookable(slug, full);
+  // the calc block includes the optional extras: take them off when they are left out
+  const N = r.nutrition && !on ? (() => {
+    const d = macrosOf(opts, full.servings, names, book.price), o = { ...r.nutrition };
+    for (const k of MACROS) if (o[k] != null) o[k] = Math.max(0, o[k] - d[k]);
+    if (o.salt != null) o.salt = Math.max(0, o.salt - d.sodium_mg * 2.5 / 1000);
+    if (o.cost != null) o.cost = Math.max(0, o.cost - d.cost * (l === 'es' ? book.fx : 1));
+    return o;
+  })() : r.nutrition;
   document.documentElement.lang = l;
   document.title = r.title;
   let n = servingsOf[slug] || r.servings;
   const intro = r.stepsIntro.split(/(?<=\.)\s+/).filter(s => !/gas stove|in brackets|cocina de gas|entre paréntesis/i.test(s)).join(' ');
 
   const raw = [];  // step texts and tips, rescaled in place so running timers survive a servings change
-  const stepHTML = r.steps.map(s => `
-    <div class="st"><span class="n">${s.n}</span><div>
-      <div class="stt">${esc(s.title)}${s.heat && s.heat !== 'none' ? pill(s.heat === 'microwave' ? 'microwave' : 'flame', t.heat[s.heat], HEAT_CLASS[s.heat]) : ''}</div>
+  const stepHTML = r.steps.map((s, k) => `
+    <div class="st"><span class="n">${k + 1}</span><div>
+      <div class="stt">${esc(s.title)}${s.optional ? pill('circle-plus', t.optional, 'mw') : ''}${s.heat && s.heat !== 'none' ? pill(s.heat === 'microwave' ? 'microwave' : 'flame', t.heat[s.heat], HEAT_CLASS[s.heat]) : ''}</div>
       ${s.text ? `<p data-x="${raw.push(s.text) - 1}"></p>` : ''}
       ${s.tips.map(tip => `<div class="tip">${icon('bulb')}<span data-x="${raw.push(tip) - 1}"></span></div>`).join('')}
     </div>${s.secs ? `<div class="tmr" data-s="${s.secs}" data-n="${s.n}"></div>` : '<div></div>'}</div>`).join('');
@@ -406,7 +419,7 @@ async function recipe(slug) {
     // "≈ 2 carrots" next to "Carrots": the count is enough
     const unit = (names[i.id]?.[`unit_${l}`] || '').split('|').map(w => w.toLowerCase());
     if (a && unit.some(u => u && name.toLowerCase().includes(u.slice(0, -1) || u))) a = a.split(' ').slice(0, 2).join(' ');
-    return line({ name: esc(name), main: a || `${num(g, l)} g`, sub: [a ? `${num(g, l)} g` : '', i.note ? inline(i.note) : ''].filter(Boolean).join(' · ') });
+    return line({ name: esc(name) + (i.optional ? pill('circle-plus', t.optional, 'mw') : ''), main: a || `${num(g, l)} g`, sub: [a ? `${num(g, l)} g` : '', i.note ? inline(i.note) : ''].filter(Boolean).join(' · ') });
   }).join('');
 
   const lo = r.leftovers;
@@ -415,6 +428,7 @@ async function recipe(slug) {
     ${facts(book, x, false)}
     ${actions(btn(`#/together/${slug}`, 'tools-kitchen-2', t.together), btn(`#/list?${slug}:${n}`, 'shopping-cart', t.shop, ' id="shopl"'))}
     ${stepper({ key: 'n', value: n, label: `${icon('users')}${t.people}`, name: t.people })}
+    ${opts.length ? `<label class="opt"><input type="checkbox" id="opt"${on ? ' checked' : ''}><span>${t.withOptional}: ${opts.map(i => esc(names[i.id]?.[l === 'es' ? 'display_es' : 'display_en'] || i.id)).join(', ')}</span></label>` : ''}
     ${r.scaling ? `<details class="scale" id="scale"><summary>${t.scaling}</summary>${scalingHTML(r.scaling)}</details>` : ''}
 
     <h2 class="sec">${t.ingredients}</h2>
@@ -437,12 +451,19 @@ async function recipe(slug) {
     app.querySelector('#ing').innerHTML = ingHTML(k);
     const also = app.querySelector('#also');
     if (also) also.innerHTML = inline(annotate(scaleText(r.also, k), r, names, l));
-    if (r.nutrition) app.querySelector('#nut').innerHTML = nutritionHTML(r.nutrition, l, n);
+    if (N) app.querySelector('#nut').innerHTML = nutritionHTML(N, l, n);
     app.querySelectorAll('[data-x]').forEach(e => { e.innerHTML = inline(annotate(scaleText(raw[+e.dataset.x], k), r, names, l)); });
     const sc = app.querySelector('#scale');
     if (sc && n !== r.servings) sc.open = true;
   };
   bindTimers(t);
+  const ob = app.querySelector('#opt');
+  if (ob) ob.onchange = () => {
+    store('cookbook-opt', { ...(store('cookbook-opt') || {}), [slug]: ob.checked });
+    carry = Object.fromEntries(timers.map(o => [o.step, { left: o.left, end: o.end, run: !!o.iv }]));
+    stayY = scrollY;
+    route();
+  };
   bindSteppers((_, d) => { const m = clampServings(n + d); if (m !== n) { n = m; render(); say(`${n} ${t.servings}`); } });
   render();
   bindLang();
@@ -468,7 +489,7 @@ async function together(slugs) {
     return;
   }
 
-  const sel = slugs.map(s => ({ slug: s, recipe: bySlug[s].loc, servings: tg.serv[s] || bySlug[s].loc.servings }));
+  const sel = slugs.map(s => ({ slug: s, recipe: cookable(s, bySlug[s].loc), servings: tg.serv[s] || bySlug[s].loc.servings }));
   const grams = aggregate(sel);
   const cands = book.recipes.filter(c => !slugs.includes(c.slug)).map(c => ({ slug: c.slug, recipe: c.loc }));
   const ranked = rank(sel, cands);
@@ -567,7 +588,7 @@ async function week(query, listView) {
   if (!query && store('cookbook-week')) { location.replace('#/week' + (listView ? '/list' : '') + '?' + store('cookbook-week')); return; }
   const book = await loadBook();
   const { recipes, bySlug, names, name } = book;
-  const R = Object.fromEntries(recipes.map(x => [x.slug, x.en]));
+  const R = Object.fromEntries(recipes.map(x => [x.slug, cookable(x.slug, x.en)]));
   const title = slug => esc(bySlug[slug]?.title || slug);
   const plan = parsePlan(query);
   for (const d of Object.keys(plan.cooks)) { plan.cooks[d] = plan.cooks[d].filter(c => R[c.slug]); if (!plan.cooks[d].length) delete plan.cooks[d]; }
@@ -689,7 +710,7 @@ async function shopList(items, { back, freezeIds = new Set(), fixed = false, fro
   const book = await loadBook();
   const { recipes, bySlug, names, name, price, bought, conv } = book;
   document.title = w.list;
-  const sel = items.filter(x => bySlug[x.slug]).map(x => ({ slug: x.slug, servings: x.servings, recipe: bySlug[x.slug].en }));
+  const sel = items.filter(x => bySlug[x.slug]).map(x => ({ slug: x.slug, servings: x.servings, recipe: cookable(x.slug, bySlug[x.slug].en) }));
   back ||= from === 'together' || sel.length > 1 ? [`#/together/${sel.map(x => x.slug).join(',')}`, t.together]
     : sel.length ? [`#/${sel[0].slug}`, bySlug[sel[0].slug].title] : ['#/', t.home];
   const grams = aggregate(sel);

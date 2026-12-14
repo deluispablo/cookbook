@@ -12,7 +12,7 @@ test('fajitas header and ingredients', () => {
   assert.equal(fajitas.time, '30 min');
   assert.match(fajitas.desc, /^Beef mince with capsicum/);
   assert.equal(fajitas.ingredients.length, 9);
-  assert.deepEqual(fajitas.ingredients[0], { id: 'beef_mince_regular', g: 500, note: '' });
+  assert.deepEqual(fajitas.ingredients[0], { id: 'beef_mince_regular', g: 500, note: '', optional: false });
   assert.match(fajitas.also, /180 ml/);
 });
 
@@ -123,4 +123,28 @@ test('difficulty: English and Spanish headers map to easy / medium / hard', () =
   assert.equal(parseRecipe('# A\n\nservings: 4\ndifficulty: medium\n').difficulty, 'medium');
   assert.equal(parseRecipe('# A\n\nraciones: 4\ndificultad: fácil\n').difficulty, 'easy');
   assert.equal(parseRecipe('# A\n\nservings: 4\n').difficulty, null);
+});
+
+test('optional ingredients and steps', () => {
+  const r = parseRecipe(`# X
+
+servings: 4
+
+## Ingredients
+
+| ingredient | g | note |
+|---|---|---|
+| chicken_breast | 600 | in strips |
+| egg_free_range | 200 | optional, hard-boiled |
+| egg_yolk | 20 | opcional |
+
+## Steps
+
+1. **Boil the eggs** (optional, medium flame, 10 min). Text.
+2. **Cook** (high flame, 6 min). Text.
+3. **Cocer** (opcional). Texto.
+`);
+  assert.deepEqual(r.ingredients.map(i => [i.id, i.note, i.optional]),
+    [['chicken_breast', 'in strips', false], ['egg_free_range', 'hard-boiled', true], ['egg_yolk', '', true]]);
+  assert.deepEqual(r.steps.map(s => [s.optional, s.heat, s.secs]), [[true, 'medium', 600], [false, 'high', 360], [true, null, null]]);
 });

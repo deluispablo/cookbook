@@ -95,3 +95,19 @@ export function suggest(days, candidates) {
     return { slug: c.slug, gain: Math.round((b0 - imbalance(after)) * 1000) / 1000, why };
   }).sort((a, b) => b.gain - a.gain);
 }
+
+// Per serving of some ingredients, from the per-100 g columns of ingredients.csv; cost from $/g prices.
+// Used to take optional extras off a recipe's calc block when the cook leaves them out.
+export const MACROS = ['kcal', 'protein', 'carbs', 'sugars', 'fat', 'sat_fat', 'fibre', 'sodium_mg'];
+export function macrosOf(ingredients, servings, ING, price = {}) {
+  const o = Object.fromEntries([...MACROS, 'cost'].map(k => [k, 0]));
+  for (const i of ingredients) {
+    const row = ING[i.id] || {}, g = i.g / servings;
+    for (const k of MACROS) o[k] += (+row[k] || 0) * g / 100;
+    o.cost += (price[i.id] || 0) * g;
+  }
+  return o;
+}
+
+// the recipe as cooked without its optional ingredients and steps
+export const withoutOptional = r => ({ ...r, ingredients: r.ingredients.filter(i => !i.optional), steps: (r.steps || []).filter(s => !s.optional) });

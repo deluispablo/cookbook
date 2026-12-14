@@ -15,3 +15,5 @@
 | [One-pot chicken and vegetable rice](chicken-rice-one-pot.md) | [Arroz con pollo y verduras en una olla](es/chicken-rice-one-pot.md) |
 | [Tuna poke bowl with boiled eggs](tuna-poke-bowl.md) | [Poke de atún con huevo duro](es/tuna-poke-bowl.md) |
 | [Teriyaki chicken poke bowl](teriyaki-chicken-poke-bowl.md) | [Poke de pollo teriyaki](es/teriyaki-chicken-poke-bowl.md) |
+| [Chicken salad with salsa rosa](chicken-salad-salsa-rosa.md) | [Ensalada de pollo con salsa rosa](es/chicken-salad-salsa-rosa.md) |
+| [Honey soy chicken salad](honey-soy-chicken-salad.md) | [Ensalada de pollo con miel y soja](es/honey-soy-chicken-salad.md) |

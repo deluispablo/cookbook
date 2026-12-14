@@ -23,6 +23,7 @@ const COLUMNS = {
 const DIFFICULTY = { easy: 'easy', medium: 'medium', hard: 'hard', 'fácil': 'easy', media: 'medium', 'difícil': 'hard' };
 const EQUIPMENT_ES = { 'sartén': 'frying pan', olla: 'pot', horno: 'oven' };
 
+const OPTIONAL = /^\s*(optional|opcional)\b[\s,;:·-]*/i;
 const num = s => parseFloat(String(s).replace(',', '.'));
 const cells = line => line.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
 const listItems = body => body.split('\n').filter(l => /^- /.test(l)).map(l => l.slice(2).trim());
@@ -78,7 +79,7 @@ function parseSteps(body) {
   for (const line of body.split('\n')) {
     const m = line.match(/^(\d+)\.\s+\*\*(.+?)\*\*\s*(?:\(([^)]*)\))?\s*\.?\s*(.*)$/);
     const tip = line.match(/^\s+-\s*(?:Tip|Consejo|Truco):\s*(.*)$/i);
-    if (m) steps.push({ n: +m[1], title: m[2], heat: heatOf(m[3]), secs: secsOf(m[3]), bracket: m[3] || '', text: m[4].trim(), tips: [] });
+    if (m) steps.push({ n: +m[1], title: m[2], heat: heatOf(m[3]), secs: secsOf(m[3]), bracket: m[3] || '', text: m[4].trim(), tips: [], optional: OPTIONAL.test(m[3] || '') });
     else if (tip && steps.length) { const x = tip[1].trim(); steps.at(-1).tips.push(x.charAt(0).toUpperCase() + x.slice(1)); }
     else if (!steps.length && line.trim()) intro.push(line.trim());
   }
@@ -120,7 +121,11 @@ export function parseRecipe(md) {
 
   const ingBody = s.ingredients?.body || '';
   const ingredients = [...ingBody.matchAll(/^\|\s*([a-z0-9_]+)\s*\|\s*([\d.]+)\s*\|\s*(.*?)\s*\|\s*$/gm)]
-    .map(m => ({ id: m[1], g: num(m[2]), note: m[3] }));
+    .map(m => {
+      // a note that starts with "optional" / "opcional" marks an extra the cook can leave out
+      const opt = m[3].match(OPTIONAL);
+      return { id: m[1], g: num(m[2]), note: opt ? m[3].slice(opt[0].length) : m[3], optional: !!opt };
+    });
   const also = ingBody.split('\n').filter(l => l.trim() && !l.startsWith('|')).join(' ').trim();
 
   const { steps, intro } = parseSteps(s.steps?.body || '');
