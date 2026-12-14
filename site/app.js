@@ -35,7 +35,6 @@ const T = {
     bump: (x, n, g) => `${x} at ${n} servings: ${g} g left`, apply: 'Apply', alsoIn: 'Also used in',
     freeze: d => `Freeze it raw today if you won't cook it within ${d} days.`, allUsed: 'Every perishable pack is used up.',
     shop: 'Shopping list', packOf: (n, g) => `${n} × ${g} g pack`,
-    costCooked: 'Cost of what you cook', costTill: 'Cost at the till (whole packs)',
     order: 'Cooking order', prep: 'Prep first: shared ingredients', cookLongest: 'Then cook, longest first',
     whenFree: 'when its pan or pot is free', meals: 'Meals', perMeal: 'Servings per meal',
     meal: i => `${['Today', 'Tomorrow'][Math.floor(i / 2)] || `Day ${Math.floor(i / 2) + 1}`} ${i % 2 ? 'dinner' : 'lunch'}`,
@@ -69,7 +68,6 @@ const T = {
     bump: (x, n, g) => `${x} a ${n} raciones: sobran ${g} g`, apply: 'Aplicar', alsoIn: 'También en',
     freeze: d => `Congélalo crudo hoy si no lo vas a cocinar en ${d} días.`, allUsed: 'Se aprovechan todos los paquetes perecederos.',
     shop: 'Lista de la compra', packOf: (n, g) => `${n} × paquete de ${g} g`,
-    costCooked: 'Coste de lo que cocinas', costTill: 'Coste en caja (paquetes enteros)',
     order: 'Orden', prep: 'Primero, preparar lo compartido', cookLongest: 'Después, cocinar de la más larga a la más corta',
     whenFree: 'cuando quede libre su sartén u olla', meals: 'Comidas', perMeal: 'Raciones por comida',
     meal: i => `${['Hoy', 'Mañana'][Math.floor(i / 2)] || `Día ${Math.floor(i / 2) + 1}`}, ${i % 2 ? 'cena' : 'comida'}`,
@@ -138,7 +136,7 @@ async function home() {
     const l = pick(e);
     return { slug: e.slug, l, r: parseRecipe(await get(pathOf(e.slug, l))) };
   }));
-  app.innerHTML = `<div class="top"><h1 style="margin:0">${t.home}</h1>${langSwitch(index.some(e => e.es))}</div>
+  app.innerHTML = `<div class="top"><h1 class="brand"><img src="icons/icon.svg" width="32" height="32" alt="">${t.home}</h1>${langSwitch(index.some(e => e.es))}</div>
     <nav class="home-nav"><a href="#/week"><i class="ti ti-calendar" aria-hidden="true"></i>${W[lang].week}</a><a href="#/together"><i class="ti ti-tools-kitchen-2" aria-hidden="true"></i>${t.together}</a></nav>
     <div class="list">${recipes.map(({ slug, l, r }) => `
       <a class="item" href="#/${slug}">
@@ -287,6 +285,7 @@ async function recipe(slug) {
         ${diffPill(r.difficulty, l)}
         ${nextDayPill(r.leftovers, l)}
         <a class="pill mw" href="#/together/${slug}"><i class="ti ti-tools-kitchen-2" aria-hidden="true"></i>${t.together}</a>
+        <a class="pill mw" id="shopl" href="#/list?${slug}:${n}"><i class="ti ti-shopping-cart" aria-hidden="true"></i>${t.shop}</a>
       </div>
       <div class="sel" role="group" aria-label="${t.people}">
         <i class="ti ti-users" style="font-size:18px" aria-hidden="true"></i>
@@ -318,6 +317,7 @@ async function recipe(slug) {
     const k = n / r.servings;
     app.querySelector('#nlab').textContent = n;
     servingsOf[slug] = n;
+    app.querySelector('#shopl').href = `#/list?${slug}:${n}`;
     app.querySelector('#ing').innerHTML = ingHTML(k);
     const also = app.querySelector('#also');
     if (also) also.innerHTML = inline(annotate(scaleText(r.also, k), r, names, l));
@@ -351,7 +351,7 @@ async function together(slugs) {
   const t = T[lang], l = lang;
   document.documentElement.lang = l;
   document.title = t.together;
-  const [index, names, { price, fx }] = await Promise.all([loadIndex(), loadNames(), loadPrices()]);
+  const [index, names] = await Promise.all([loadIndex(), loadNames()]);
   useIngredients(names);
   const all = await Promise.all(index.map(async e => ({ slug: e.slug, recipe: parseRecipe(await get(pathOf(e.slug, pick(e)))) })));
   const bySlug = Object.fromEntries(all.map(x => [x.slug, x]));
@@ -375,7 +375,6 @@ async function together(slugs) {
   const cands = all.filter(c => !slugs.includes(c.slug));
   const ranked = rank(sel, cands);
   const st = stove(sel.map(s => s.recipe));
-  const conv = l === 'es' ? fx : 1;
 
   // what a candidate opens and leaves half full
   const opens = c => {
@@ -409,14 +408,6 @@ async function together(slugs) {
       ${also.length ? `<div class="muted">${t.alsoIn}: ${also.map(c => title(c.slug)).join(', ')}</div>` : ''}
       ${p.fridge_days <= 2 ? `<div class="muted">${t.freeze(p.fridge_days)}</div>` : ''}</div>`;
   }).join('') : `<p class="muted">${t.allUsed}</p>`;
-
-  const shopHTML = Object.keys(grams).sort((a, b) => name(a).localeCompare(name(b))).map(id => {
-    const p = packs(id, grams[id]);
-    const a = approx(id, grams[id], names, l);
-    return `<span class="q">${roundQty(grams[id])} g</span><span>${esc(name(id))}${a ? `<span class="note"> · ${a}</span>` : ''}${p.packs ? `<span class="note"> · ${t.packOf(p.packs, names[id].pack_g)}</span>` : ''}</span>`;
-  }).join('');
-  const cooked = sel.reduce((a, s) => a + (s.recipe.nutrition?.cost || 0) * s.servings, 0);
-  const till = cooked + Object.keys(grams).reduce((a, id) => a + (packs(id, grams[id]).packs ? packs(id, grams[id]).leftover_g * (price[id] || 0) * conv : 0), 0);
 
   // order: shared prep, then longest recipe first; a recipe that doesn't fit on the stove waits
   const CUT = /slice|dice|strip|chop|minc|grate|floret|cut|corta|pica|ralla|tiras|dados|láminas|juliana|ramillete/i;  // notes that mean knife work
@@ -455,9 +446,8 @@ async function together(slugs) {
 
     <h2 class="sec">${t.leftRaw}</h2>${leftHTML}
 
-    <h2 class="sec">${t.shop}</h2><div class="ing">${shopHTML}</div>
-    <div class="nut" style="margin-top:12px"><div><div class="l">${t.costCooked}</div><div class="v">${money(cooked, l)}</div></div>
-      <div><div class="l">${t.costTill}</div><div class="v">${money(till, l)}</div></div></div>
+    <h2 class="sec">${t.shop}</h2>
+    <p><a class="tg-btn" style="margin-left:0" href="#/list?${sel.map(s => `${s.slug}:${s.servings}`).join(',')}"><i class="ti ti-shopping-cart" aria-hidden="true"></i> ${t.shop}</a></p>
 
     <h2 class="sec">${t.order}</h2>
     ${prep ? `<p class="stt" style="margin:0">${t.prep}</p><ul class="nt">${prep}</ul>` : ''}
@@ -513,9 +503,9 @@ const W = {
     },
     noneInBook: x => `No recipe with ${x} in the book yet.`,
     help: 'Would help this week', addTo: d => `Add to day ${d}`, why: { veg: 'more vegetables', fibre: 'more fibre', protein: 'more protein', sodium: 'less sodium', fish: 'fish', legume: 'legumes' },
-    board: 'Back to the week', atHome: 'At home (not buying)', home: 'Got it', need: 'Need it', print: 'Print', clearTicks: 'Untick all',
+    board: 'Back to the week', atHome: 'Got it', copy: 'Copy list', copied: 'List copied', copyFailed: 'Couldn\'t copy the list', clearTicks: 'Untick all',
     left: g => `${typeof g === 'number' ? g + ' g' : g} left`, freezeArrive: 'freeze on arrival, thaw in the fridge the night before', alsoIn: 'also in',
-    costTill: 'At the till', costCooked: 'Cooked', perMeal: 'per meal', empty: 'Plan a cook first.',
+    costTill: 'Still to buy', costCooked: 'Cooked', perMeal: 'per meal', empty: 'Plan a cook first.',
     aisle: { produce: 'Fruit and veg', meat: 'Meat', deli: 'Deli', 'dairy-eggs': 'Dairy and eggs', bakery: 'Bakery', international: 'International', pantry: 'Pantry', frozen: 'Frozen', '': 'Other' },
   },
   es: {
@@ -538,9 +528,9 @@ const W = {
     },
     noneInBook: x => `Aún no hay ninguna receta con ${x} en el recetario.`,
     help: 'Ayudaría esta semana', addTo: d => `Añadir al día ${d}`, why: { veg: 'más verdura', fibre: 'más fibra', protein: 'más proteína', sodium: 'menos sal', fish: 'pescado', legume: 'legumbres' },
-    board: 'Volver a la semana', atHome: 'En casa (no comprar)', home: 'Ya lo tengo', need: 'Hace falta', print: 'Imprimir', clearTicks: 'Desmarcar todo',
+    board: 'Volver a la semana', atHome: 'Ya lo tengo', copy: 'Copiar lista', copied: 'Lista copiada', copyFailed: 'No se pudo copiar la lista', clearTicks: 'Desmarcar todo',
     left: g => `sobran ${typeof g === 'number' ? g + ' g' : g}`, freezeArrive: 'congelar al llegar y descongelar en la nevera la noche antes', alsoIn: 'también en',
-    costTill: 'En caja', costCooked: 'Cocinado', perMeal: 'por comida', empty: 'Planifica primero algún cocinado.',
+    costTill: 'Por comprar', costCooked: 'Cocinado', perMeal: 'por comida', empty: 'Planifica primero algún cocinado.',
     aisle: { produce: 'Fruta y verdura', meat: 'Carne', deli: 'Charcutería', 'dairy-eggs': 'Lácteos y huevos', bakery: 'Panadería', international: 'Internacional', pantry: 'Despensa', frozen: 'Congelados', '': 'Otros' },
   },
 };
@@ -552,7 +542,7 @@ async function week(query, listView) {
   const t = T[lang], w = W[lang], l = lang;
   document.documentElement.lang = l;
   if (!query && store('cookbook-week')) { location.replace('#/week' + (listView ? '/list' : '') + '?' + store('cookbook-week')); return; }
-  const [index, names, { price, fx }] = await Promise.all([loadIndex(), loadNames(), loadPrices()]);
+  const [index, names] = await Promise.all([loadIndex(), loadNames()]);
   useIngredients(names);
   // numbers from the English files (AUD, sodium); titles in the chosen language
   const recipes = await Promise.all(index.map(async e => ({ slug: e.slug, r: parseRecipe(await get(pathOf(e.slug, 'en'))), title: parseRecipe(await get(pathOf(e.slug, pick(e)))).title })));
@@ -560,63 +550,14 @@ async function week(query, listView) {
   const title = slug => esc(recipes.find(x => x.slug === slug)?.title || slug);
   const name = id => names[id]?.[l === 'es' ? 'display_es' : 'display_en'] || id.replace(/_/g, ' ');
   const plan = parsePlan(query);
-  localStorage.removeItem('cookbook-profile');  // the man/woman switch is gone
+  ['cookbook-profile', 'cookbook-home', 'cookbook-trolley'].forEach(k => localStorage.removeItem(k));  // retired settings
   store('cookbook-week', formatPlan(plan));
   const go = (p, list = listView) => { stayY = scrollY; location.hash = '#/week' + (list ? '/list' : '') + '?' + formatPlan(p); };
   const { cooks, days } = layout(plan, R, names);
-  const conv = l === 'es' ? fx : 1;
   const head = `<div class="top"><a class="back" href="#/"><i class="ti ti-arrow-left" aria-hidden="true"></i>${t.back}</a>${langSwitch(index.some(e => e.es))}</div>`;
   const allItems = cooks.flatMap(c => c.items);
 
-  if (listView) {
-    document.title = w.list;
-    const grams = aggregate(allItems);
-    const home = store('cookbook-home') || {}, trolley = store('cookbook-trolley') || {};
-    const freezeIds = new Set(cooks.flatMap(c => c.freeze));
-    const inMenu = new Set(allItems.map(x => x.slug));
-    // pack size: pack_g, else the size last bought (pantry and sauces); fresh produce is bought by weight
-    const bought = {};
-    for (const p of parseCSV(await get('data/purchases.csv')).filter(p => p.unit === 'g').sort((a, b) => a.date.localeCompare(b.date))) bought[p.product_id] = +p.quantity;
-    const units = (id, g) => (names[id]?.[`unit_${l}`] ? approx(id, g, names, l) : null);  // counts only: '≈ 3 onions'
-    const lines = Object.keys(grams).map(id => {
-      const g = grams[id], row = names[id] || {};
-      const size = +row.pack_g || (row.aisle !== 'produce' && bought[id]) || 0;
-      const n = size ? Math.max(0, Math.ceil(g / size - 1e-9)) : 0;
-      const left = n ? n * size - g : 0;
-      // staples: no fridge time and the week uses at most half a pack
-      const staple = !row.fridge_days && size > 0 && g <= size / 2;
-      const atHome = home[id] ?? staple;
-      const u = units(id, n ? n * size : g);
-      const qty = atHome ? `${roundQty(g)} g` : (n ? t.packOf(n, size) : `${roundQty(g)} g`) + (u ? ` · ${u}` : '');
-      const cost = (n ? n * size : g) * (price[id] || 0) * conv;
-      const also = left > 0.5 ? recipes.filter(x => !inMenu.has(x.slug) && x.r.ingredients.some(i => i.id === id)).map(x => x.slug) : [];
-      const lu = units(id, left);
-      return { id, qty, cost, atHome, left: left > 0.5 && !atHome ? (lu ? `${Math.round(left)} g, ${lu}` : Math.round(left)) : 0, also, aisle: row.aisle || '' };
-    });
-    const lineHTML = x => `<div class="wk-line${trolley[x.id] ? ' got' : ''}">
-      <label><input type="checkbox" data-got="${x.id}"${trolley[x.id] ? ' checked' : ''}> <span><span class="wk-n">${esc(name(x.id))}</span><span class="wk-q">${esc(x.qty)}</span></span></label>
-      <button class="tg-btn" data-home="${x.id}">${x.atHome ? w.need : w.home}</button>
-      ${x.left || freezeIds.has(x.id) ? `<div class="muted">${[x.left ? w.left(x.left) : '', freezeIds.has(x.id) ? w.freezeArrive : '', x.also.length ? `${w.alsoIn} ${x.also.map(s => `<a href="#/${s}">${title(s)}</a>`).join(', ')}` : ''].filter(Boolean).join(' · ')}</div>` : ''}</div>`;
-    const buy = lines.filter(x => !x.atHome);
-    const sortLines = xs => xs.sort((a, b) => (trolley[a.id] ? 1 : 0) - (trolley[b.id] ? 1 : 0) || name(a.id).localeCompare(name(b.id)));
-    const groups = AISLES.map(a => [a, sortLines(buy.filter(x => x.aisle === a))]).filter(([, xs]) => xs.length);
-    const cooked = allItems.reduce((a, x) => a + (x.recipe.nutrition?.cost || 0) * x.servings, 0) * conv;
-    const servings = allItems.reduce((a, x) => a + x.servings, 0);
-    const till = buy.reduce((a, x) => a + x.cost, 0);
-    app.innerHTML = `<div class="top"><a class="back" href="#/week?${formatPlan(plan)}"><i class="ti ti-arrow-left" aria-hidden="true"></i>${w.board}</a>${langSwitch(index.some(e => e.es))}</div>
-      <h1 style="margin:0 0 8px">${w.list}</h1>
-      ${allItems.length ? `<div class="nut"><div><div class="l">${w.costTill}</div><div class="v">${money(till, l)}</div></div>
-        <div><div class="l">${w.costCooked}</div><div class="v">${money(cooked, l)}</div><div class="s">${money(cooked / servings, l)} ${w.perMeal}</div></div></div>
-      <p class="no-print"><button class="tg-btn" id="print"><i class="ti ti-printer" aria-hidden="true"></i> ${w.print}</button> <button class="tg-btn" id="untick">${w.clearTicks}</button></p>
-      ${groups.map(([a, xs]) => `<h2 class="sec">${w.aisle[a]}</h2>${xs.map(lineHTML).join('')}`).join('')}
-      <h2 class="sec">${w.atHome}</h2>${sortLines(lines.filter(x => x.atHome)).map(lineHTML).join('')}` : `<p class="muted">${w.empty}</p>`}`;
-    app.querySelectorAll('[data-got]').forEach(b => b.onchange = () => { trolley[b.dataset.got] = b.checked || undefined; store('cookbook-trolley', trolley); stayY = scrollY; route(); });
-    app.querySelectorAll('[data-home]').forEach(b => b.onclick = () => { const x = lines.find(y => y.id === b.dataset.home); home[x.id] = !x.atHome; store('cookbook-home', home); stayY = scrollY; route(); });
-    const pr = app.querySelector('#print'); if (pr) pr.onclick = () => print();
-    const un = app.querySelector('#untick'); if (un) un.onclick = () => { store('cookbook-trolley', {}); route(); };
-    bindLang();
-    return;
-  }
+  if (listView) return shopList(allItems, `#/week?${formatPlan(plan)}`, w.board, new Set(cooks.flatMap(c => c.freeze)));
 
   document.title = w.week;
   // nutrition: one blended serving per planned day (lunch and dinner from the cook that covers it)
@@ -751,7 +692,12 @@ async function route() {
   const slug = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
   try {
     const wk = /^week(\/list)?(?:\?(.*))?$/.exec(slug);
+    const sl = /^list\?(.*)$/.exec(slug);
     if (wk) await week(wk[2] || '', !!wk[1]);
+    else if (sl) {
+      const items = sl[1].split(',').filter(Boolean).map(x => { const [s, n] = x.split(':'); return { slug: s, servings: Math.max(1, +n || 1) }; });
+      await shopList(items, items.length === 1 ? `#/${items[0].slug}` : `#/together/${items.map(x => x.slug).join(',')}`);
+    }
     else if (slug === 'together' || slug.startsWith('together/')) await together(slug.slice(9).split(',').filter(Boolean));
     else if (slug) await recipe(slug); else await home();
     window.scrollTo(0, stayY ?? 0);
@@ -760,6 +706,74 @@ async function route() {
   } catch (e) {
     app.innerHTML = `<p>${T[lang].missing}: <code>${esc(e.message)}</code></p><p><a href="#/">${T[lang].back}</a></p>`;
   }
+}
+
+// Shopping list for any set of recipes: one recipe, a Cook together selection or the week
+async function shopList(items, backHref, backText, freezeIds = new Set()) {
+  const t = T[lang], w = W[lang], l = lang;
+  document.documentElement.lang = l;
+  document.title = w.list;
+  const [index, names, { price, fx }] = await Promise.all([loadIndex(), loadNames(), loadPrices()]);
+  useIngredients(names);
+  const recipes = await Promise.all(index.map(async e => ({ slug: e.slug, r: parseRecipe(await get(pathOf(e.slug, 'en'))), title: parseRecipe(await get(pathOf(e.slug, pick(e)))).title })));
+  const R = Object.fromEntries(recipes.map(x => [x.slug, x.r]));
+  const title = slug => esc(recipes.find(x => x.slug === slug)?.title || slug);
+  const name = id => names[id]?.[l === 'es' ? 'display_es' : 'display_en'] || id.replace(/_/g, ' ');
+  const conv = l === 'es' ? fx : 1;
+  backText ??= items.length === 1 ? title(items[0].slug) : t.together;  // back to the recipe or to Cook together
+  const sel = items.filter(x => R[x.slug]).map(x => ({ slug: x.slug, servings: x.servings, recipe: R[x.slug] }));
+  const grams = aggregate(sel);
+  const have = store('cookbook-have') || {};
+  const inList = new Set(sel.map(x => x.slug));
+  // pack size: pack_g, else the size last bought (pantry and sauces); fresh produce is bought by weight
+  const bought = {};
+  for (const p of parseCSV(await get('data/purchases.csv')).filter(p => p.unit === 'g').sort((a, b) => a.date.localeCompare(b.date))) bought[p.product_id] = +p.quantity;
+  const units = (id, g) => (names[id]?.[`unit_${l}`] ? approx(id, g, names, l) : null);  // counts only: '≈ 3 onions'
+  const lines = Object.keys(grams).map(id => {
+    const g = grams[id], row = names[id] || {};
+    const size = +row.pack_g || (row.aisle !== 'produce' && bought[id]) || 0;
+    const n = size ? Math.max(0, Math.ceil(g / size - 1e-9)) : 0;
+    const left = n ? n * size - g : 0;
+    // staples (no fridge time, at most half a pack used) start ticked: usually already at home
+    const got = have[id] ?? (!row.fridge_days && size > 0 && g <= size / 2);
+    const u = units(id, n ? n * size : g);
+    const qty = (n ? t.packOf(n, size) : `${roundQty(g)} g`) + (u ? ` · ${u}` : '');
+    const cost = (n ? n * size : g) * (price[id] || 0) * conv;
+    const also = left > 0.5 ? recipes.filter(x => !inList.has(x.slug) && x.r.ingredients.some(i => i.id === id)).map(x => x.slug) : [];
+    const lu = units(id, left);
+    return { id, qty, cost, got, left: left > 0.5 ? (lu ? `${Math.round(left)} g, ${lu}` : Math.round(left)) : 0, also, aisle: row.aisle || '' };
+  });
+  const lineHTML = x => `<div class="wk-line${x.got ? ' got' : ''}">
+    <label><input type="checkbox" data-got="${x.id}"${x.got ? ' checked' : ''}> <span><span class="wk-n">${esc(name(x.id))}</span><span class="wk-q">${esc(x.qty)}</span></span></label>
+    ${!x.got && (x.left || freezeIds.has(x.id)) ? `<div class="muted">${[x.left ? w.left(x.left) : '', freezeIds.has(x.id) ? w.freezeArrive : '', x.also.length ? `${w.alsoIn} ${x.also.map(s => `<a href="#/${s}">${title(s)}</a>`).join(', ')}` : ''].filter(Boolean).join(' · ')}</div>` : ''}</div>`;
+  const byName = xs => xs.sort((a, b) => name(a.id).localeCompare(name(b.id)));
+  const buy = lines.filter(x => !x.got), got = byName(lines.filter(x => x.got));
+  const groups = AISLES.map(a => [a, byName(buy.filter(x => x.aisle === a))]).filter(([, xs]) => xs.length);
+  const cooked = sel.reduce((a, x) => a + (x.recipe.nutrition?.cost || 0) * x.servings, 0) * conv;
+  const servings = sel.reduce((a, x) => a + x.servings, 0);
+  const toBuy = buy.reduce((a, x) => a + x.cost, 0);
+  // plain text for a chat app: *bold* headings, one dash per item, only what is still to buy
+  const text = () => [`*${w.list}*`, `_${sel.map(x => `${recipes.find(y => y.slug === x.slug).title} (${x.servings})`).join(' · ')}_`,
+    ...groups.flatMap(([a, xs]) => ['', `*${w.aisle[a]}*`, ...xs.map(x => `- ${name(x.id)}: ${x.qty}`)])].join('\n');
+
+  app.innerHTML = `<div class="top"><a class="back" href="${backHref}"><i class="ti ti-arrow-left" aria-hidden="true"></i>${backText}</a>${langSwitch(index.some(e => e.es))}</div>
+    <h1 style="margin:0 0 8px">${w.list}</h1>
+    ${sel.length ? `<p class="muted" style="margin:0 0 12px">${sel.map(x => `<a href="#/${x.slug}">${title(x.slug)}</a> · ${x.servings} ${t.servings}`).join('<br>')}</p>
+    <div class="nut"><div><div class="l">${w.costTill}</div><div class="v">${money(toBuy, l)}</div></div>
+      <div><div class="l">${w.costCooked}</div><div class="v">${money(cooked, l)}</div><div class="s">${money(cooked / servings, l)} ${w.perMeal}</div></div></div>
+    ${buy.length ? `<p><button class="tg-btn" id="copy" style="margin-left:0"><i class="ti ti-copy" aria-hidden="true"></i> <span>${w.copy}</span></button></p>` : ''}
+    ${groups.map(([a, xs]) => `<h2 class="sec">${w.aisle[a]}</h2>${xs.map(lineHTML).join('')}`).join('')}
+    ${got.length ? `<h2 class="sec">${w.atHome}</h2>${got.map(lineHTML).join('')}
+      <p><button class="link-btn" id="untick">${w.clearTicks}</button></p>` : ''}` : `<p class="muted">${w.empty}</p>`}`;
+  app.querySelectorAll('[data-got]').forEach(b => b.onchange = () => { have[b.dataset.got] = b.checked; store('cookbook-have', have); stayY = scrollY; route(); });
+  const cp = app.querySelector('#copy');
+  if (cp) cp.onclick = async () => {
+    try { await navigator.clipboard.writeText(text()); cp.querySelector('span').textContent = w.copied; say(w.copied); }
+    catch { say(w.copyFailed); }
+    setTimeout(() => { cp.querySelector('span').textContent = w.copy; }, 2000);
+  };
+  const un = app.querySelector('#untick'); if (un) un.onclick = () => { store('cookbook-have', {}); stayY = scrollY; route(); };
+  bindLang();
 }
 
 window.addEventListener('hashchange', route);
