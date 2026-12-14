@@ -70,11 +70,11 @@ Precios: Coles online (Melbourne 3000), 14/12/2026, convertidos a euros a 0,605 
 | soy_sauce | 40 | 0,23 | 31 | 3,6 | 2,3 | 0,2 | 0,0 | 0,0 | 0,0 | 5,9 |
 | sesame_oil | 10 | 0,18 | 88 | 0,0 | 0,0 | 0,0 | 10,0 | 1,4 | 0,0 | 0,0 |
 | honey | 10 | 0,11 | 34 | 0,0 | 8,3 | 8,2 | 0,0 | 0,0 | 0,0 | 0,0 |
-| lemon_juice | 20 | 0,54 | 4 | 0,1 | 1,4 | 0,5 | 0,0 | 0,0 | 0,1 | 0,0 |
+| lemon_juice | 20 | 0,04 | 4 | 0,1 | 1,4 | 0,5 | 0,0 | 0,0 | 0,1 | 0,0 |
 | mayonnaise | 60 | 0,23 | 433 | 0,6 | 2,2 | 2,1 | 47,6 | 3,5 | 0,1 | 0,6 |
 | sriracha | 15 | 0,08 | 15 | 0,1 | 3,5 | 2,7 | 0,0 | 0,0 | 0,0 | 0,6 |
-| **TOTAL** | | 8,25 | 2632 | 140,6 | 289,0 | 29,1 | 97,4 | 15,8 | 18,7 | 10,6 |
-| **por ración (÷4)** | | 2,06 | 658 | 35,2 | 72,3 | 7,3 | 24,3 | 4,0 | 4,7 | 2,6 |
+| **TOTAL** | | 7,74 | 2632 | 140,6 | 289,0 | 29,1 | 97,4 | 15,8 | 18,7 | 10,6 |
+| **por ración (÷4)** | | 1,94 | 658 | 35,2 | 72,3 | 7,3 | 24,3 | 4,0 | 4,7 | 2,6 |
 
 Nutrición: etiquetas de Coles, salvo pepino, zanahoria, limón y aceite de sésamo (valores genéricos). Atún escurrido, edamame desgranado. Sal = sodio × 2,5.
 <!-- /calc -->
