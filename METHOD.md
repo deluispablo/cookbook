@@ -48,7 +48,7 @@ A personal cookbook. The cook lives in Melbourne, VIC, Australia, has a **gas st
 - `## Leftovers`: whether it suits eating the next day after the fridge (dinner or a work lunch box reheated in a microwave). Lines `next-day: good | ok | poor`, `keeps:` (how long and how), `reheat:` (method and time), `pack:` (what goes separately). Research it like the rest (cite sources) and apply the food-safety rules: into the fridge within 2 h, most leftovers ≤ 3 days, cooked rice and pasta ≤ 2 days, reheat once until steaming hot.
 - `## Variations and substitutions`: ingredient changes only (technique tips go inside their step).
 - Run `calc.py` and paste its output between `<!-- calc -->` and `<!-- /calc -->`. If it warns about a missing price or macros, tell the cook.
-- Commit the change with a clear message.
+- Commit the change with a clear message and push it, so it is live on the site.
 
 ### Format the web reader relies on
 
