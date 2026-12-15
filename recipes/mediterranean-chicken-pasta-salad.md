@@ -71,14 +71,14 @@ Prices: Coles online (Melbourne 3000) 2026-12-14; red wine vinegar and oregano e
 | canola_oil | 55 | 0.18 | 487 | 0.0 | 0.0 | 0.0 | 55.0 | 4.0 | 0.0 | 0 |
 | dried_oregano | 3 | 0.60 | 8 | 0.3 | 0.8 | 0.1 | 0.1 | 0.0 | 1.3 | 1 |
 | cherry_tomatoes | 250 | 3.00 | 45 | 2.2 | 6.8 | 6.5 | 0.5 | 0.1 | 3.0 | 12 |
-| cucumber_lebanese | 160 | 0.78 | 24 | 1.0 | 5.0 | 2.7 | 0.2 | 0.1 | 0.8 | 3 |
+| cucumber_lebanese | 160 | 0.79 | 24 | 1.0 | 5.0 | 2.7 | 0.2 | 0.1 | 0.8 | 3 |
 | red_onion | 75 | 0.41 | 30 | 0.8 | 5.7 | 3.1 | 0.1 | 0.0 | 1.3 | 3 |
 | kalamata_olives | 90 | 1.50 | 205 | 1.3 | 0.5 | 0.1 | 21.6 | 4.1 | 3.9 | 1440 |
 | feta | 120 | 1.80 | 287 | 12.1 | 3.8 | 3.0 | 25.1 | 11.0 | 0.1 | 1704 |
 | red_wine_vinegar | 30 | 0.12 | 6 | 0.0 | 0.1 | 0.0 | 0.0 | 0.0 | 0.0 | 2 |
 | garlic | 5 | 0.17 | 7 | 0.3 | 1.5 | 0.1 | 0.0 | 0.0 | 0.1 | 1 |
 | table_salt | 4 | 0.01 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 1550 |
-| **TOTAL** | | 14.80 | 3043 | 158.1 | 312.1 | 25.6 | 121.0 | 23.7 | 22.4 | 5017 |
+| **TOTAL** | | 14.81 | 3043 | 158.1 | 312.1 | 25.6 | 121.0 | 23.7 | 22.4 | 5017 |
 | **per serving (÷4)** | | 3.70 | 761 | 39.5 | 78.0 | 6.4 | 30.2 | 5.9 | 5.6 | 1254 |
 
 Nutrition: Coles labels, except chicken, vegetables, lemon, vinegar and oregano (generic). Olives priced and counted drained. Pasta-water salt not counted.

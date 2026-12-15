@@ -68,10 +68,10 @@ Precios: Coles online (Melbourne 3000), 14/12/2026, convertidos a euros a 0,605 
 | canola_oil | 10 | 0,02 | 88 | 0,0 | 0,0 | 0,0 | 10,0 | 0,7 | 0,0 | 0,0 |
 | edamame | 200 | 2,36 | 248 | 26,2 | 21,0 | 2,0 | 10,0 | 2,0 | 10,4 | 0,0 |
 | cucumber_lebanese | 160 | 0,47 | 24 | 1,0 | 5,0 | 2,7 | 0,2 | 0,1 | 0,8 | 0,0 |
-| carrot | 150 | 0,16 | 62 | 1,4 | 10,2 | 7,0 | 0,3 | 0,1 | 4,2 | 0,3 |
+| carrot | 150 | 0,24 | 62 | 1,4 | 10,2 | 7,0 | 0,3 | 0,1 | 4,2 | 0,3 |
 | sesame_oil | 10 | 0,18 | 88 | 0,0 | 0,0 | 0,0 | 10,0 | 1,4 | 0,0 | 0,0 |
-| **TOTAL** | | 10,20 | 2590 | 174,1 | 312,9 | 48,3 | 62,7 | 12,0 | 18,8 | 10,6 |
-| **por ración (÷4)** | | 2,55 | 648 | 43,5 | 78,2 | 12,1 | 15,7 | 3,0 | 4,7 | 2,7 |
+| **TOTAL** | | 10,28 | 2590 | 174,1 | 312,9 | 48,3 | 62,7 | 12,0 | 18,8 | 10,6 |
+| **por ración (÷4)** | | 2,57 | 648 | 43,5 | 78,2 | 12,1 | 15,7 | 3,0 | 4,7 | 2,7 |
 
 Nutrición: etiquetas de Coles, salvo pollo, pepino, zanahoria, jengibre, ajo y aceite de sésamo (valores genéricos). Edamame desgranado. Sal = sodio × 2,5.
 <!-- /calc -->

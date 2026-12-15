@@ -70,7 +70,7 @@ Precios: Coles online (Melbourne 3000), 14/12/2026, convertidos a euros a 0,605 
 | oep_tortillas_regular | 320 | 1,97 | 1040 | 25,6 | 177,6 | 5,1 | 23,4 | 4,5 | 6,4 | 4,8 |
 | oep_taco_sauce_hot | 60 | 0,70 | 26 | 0,7 | 5,3 | 2,7 | 0,3 | 0,0 | 0,8 | 0,6 |
 | grated_cheese | 60 | 0,52 | 249 | 14,8 | 0,1 | 0,1 | 21,2 | 15,2 | 0,2 | 1,0 |
-| **TOTAL** | | 12,94 | 2466 | 186,4 | 226,9 | 34,6 | 82,3 | 24,8 | 20,7 | 12,2 |
+| **TOTAL** | | 12,93 | 2466 | 186,4 | 226,9 | 34,6 | 82,3 | 24,8 | 20,7 | 12,2 |
 | **por ración (÷4)** | | 3,23 | 617 | 46,6 | 56,7 | 8,7 | 20,6 | 6,2 | 5,2 | 3,1 |
 
 Nutrición: etiquetas de Coles, salvo pollo, cebolla y ajo (valores genéricos). Sal = sodio × 2,5.

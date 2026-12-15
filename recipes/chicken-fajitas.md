@@ -71,7 +71,7 @@ Prices: Coles online (Melbourne 3000) 2026-12-14. Generated with `python3 calc.p
 | oep_taco_sauce_hot | 60 | 1.15 | 26 | 0.7 | 5.3 | 2.7 | 0.3 | 0.0 | 0.8 | 243 |
 | grated_cheese | 60 | 0.86 | 249 | 14.8 | 0.1 | 0.1 | 21.2 | 15.2 | 0.2 | 405 |
 | **TOTAL** | | 21.38 | 2466 | 186.4 | 226.9 | 34.6 | 82.3 | 24.8 | 20.7 | 4884 |
-| **per serving (÷4)** | | 5.35 | 617 | 46.6 | 56.7 | 8.7 | 20.6 | 6.2 | 5.2 | 1221 |
+| **per serving (÷4)** | | 5.34 | 617 | 46.6 | 56.7 | 8.7 | 20.6 | 6.2 | 5.2 | 1221 |
 
 Nutrition: Coles labels, except chicken, onion and garlic (generic). Tortillas, sauce, cheese and oil from the beef fajitas purchases.
 <!-- /calc -->
