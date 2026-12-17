@@ -66,12 +66,12 @@ Prices: Coles online (Melbourne 3000) 2026-12-14. Generated with `python3 calc.p
 | brown_onion | 180 | 0.76 | 65 | 2.0 | 13.7 | 7.6 | 0.2 | 0.1 | 3.1 | 7 |
 | garlic | 10 | 0.33 | 15 | 0.6 | 3.1 | 0.1 | 0.1 | 0.0 | 0.2 | 2 |
 | canola_oil | 20 | 0.07 | 177 | 0.0 | 0.0 | 0.0 | 20.0 | 1.5 | 0.0 | 0 |
-| oep_fajita_spice_mix | 40 | 2.50 | 109 | 2.8 | 19.5 | 11.5 | 1.3 | 0.2 | 3.4 | 2040 |
+| oep_fajita_spice_mix | 40 | 3.00 | 109 | 2.8 | 19.5 | 11.5 | 1.3 | 0.2 | 3.4 | 2040 |
 | oep_tortillas_regular | 320 | 3.25 | 1040 | 25.6 | 177.6 | 5.1 | 23.4 | 4.5 | 6.4 | 1910 |
 | oep_taco_sauce_hot | 60 | 1.15 | 26 | 0.7 | 5.3 | 2.7 | 0.3 | 0.0 | 0.8 | 243 |
 | grated_cheese | 60 | 0.86 | 249 | 14.8 | 0.1 | 0.1 | 21.2 | 15.2 | 0.2 | 405 |
-| **TOTAL** | | 21.38 | 2466 | 186.4 | 226.9 | 34.6 | 82.3 | 24.8 | 20.7 | 4884 |
-| **per serving (÷4)** | | 5.34 | 617 | 46.6 | 56.7 | 8.7 | 20.6 | 6.2 | 5.2 | 1221 |
+| **TOTAL** | | 21.88 | 2466 | 186.4 | 226.9 | 34.6 | 82.3 | 24.8 | 20.7 | 4884 |
+| **per serving (÷4)** | | 5.47 | 617 | 46.6 | 56.7 | 8.7 | 20.6 | 6.2 | 5.2 | 1221 |
 
 Nutrition: Coles labels, except chicken, onion and garlic (generic). Tortillas, sauce, cheese and oil from the beef fajitas purchases.
 <!-- /calc -->

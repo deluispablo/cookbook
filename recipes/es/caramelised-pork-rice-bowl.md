@@ -56,7 +56,7 @@ Precios: Coles online (Melbourne 3000) del 14 al 17/12/2026 y el ticket del 15/1
 | ingrediente | g | coste € | kcal | proteínas | hidratos | azúcares | grasas | saturadas | fibra | sal g |
 |---|---|---|---|---|---|---|---|---|---|---|
 | white_rice | 300 | 0,54 | 1131 | 21,0 | 231,0 | 3,0 | 7,5 | 1,5 | 3,0 | 0,0 |
-| pork_mince_regular | 500 | 3,33 | 1160 | 99,5 | 0,5 | 0,5 | 85,0 | 34,0 | 0,5 | 0,9 |
+| pork_mince_regular | 500 | 3,63 | 1160 | 99,5 | 0,5 | 0,5 | 85,0 | 34,0 | 0,5 | 0,9 |
 | brown_onion | 75 | 0,19 | 27 | 0,8 | 5,7 | 3,1 | 0,1 | 0,0 | 1,3 | 0,0 |
 | ginger | 10 | 0,20 | 8 | 0,2 | 1,6 | 0,2 | 0,1 | 0,0 | 0,2 | 0,0 |
 | garlic | 10 | 0,20 | 15 | 0,6 | 3,1 | 0,1 | 0,1 | 0,0 | 0,2 | 0,0 |
@@ -64,9 +64,9 @@ Precios: Coles online (Melbourne 3000) del 14 al 17/12/2026 y el ticket del 15/1
 | brown_sugar | 90 | 0,17 | 363 | 0,9 | 88,2 | 88,2 | 0,0 | 0,0 | 0,0 | 0,0 |
 | fish_sauce | 48 | 0,12 | 25 | 6,1 | 0,2 | 0,2 | 0,2 | 0,2 | 0,0 | 10,8 |
 | cucumber_lebanese | 160 | 0,47 | 24 | 1,0 | 5,0 | 2,7 | 0,2 | 0,1 | 0,8 | 0,0 |
-| carrot | 150 | 0,24 | 62 | 1,4 | 10,2 | 7,0 | 0,3 | 0,1 | 4,2 | 0,3 |
-| **TOTAL** | | 5,51 | 3036 | 131,6 | 345,4 | 105,1 | 118,4 | 37,7 | 10,2 | 12,0 |
-| **por ración (÷4)** | | 1,38 | 759 | 32,9 | 86,4 | 26,3 | 29,6 | 9,4 | 2,5 | 3,0 |
+| carrot | 150 | 0,15 | 62 | 1,4 | 10,2 | 7,0 | 0,3 | 0,1 | 4,2 | 0,3 |
+| **TOTAL** | | 5,73 | 3036 | 131,6 | 345,4 | 105,1 | 118,4 | 37,7 | 10,2 | 12,0 |
+| **por ración (÷4)** | | 1,43 | 759 | 32,9 | 86,4 | 26,3 | 29,6 | 9,4 | 2,5 | 3,0 |
 
 Nutrición: etiquetas de Coles, salvo cebolla, jengibre, ajo, pepino y zanahoria (valores genéricos).
 <!-- /calc -->
