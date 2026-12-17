@@ -5,6 +5,7 @@ tiempo: 40 min (20 min de trabajo)
 dificultad: media
 etiquetas: arroz, cerdo, bol, económico, táper
 equipo: olla, sartén
+alternativa: soja y miel en vez de salsa de pescado y azúcar moreno
 
 Carne picada de cerdo al estilo vietnamita, caramelizada en la sartén con azúcar moreno y salsa de pescado, sobre arroz con pepino y zanahoria crujientes. Dulce y salada, y lista en minutos con el arroz ya en marcha.
 
@@ -18,8 +19,11 @@ Carne picada de cerdo al estilo vietnamita, caramelizada en la sartén con azúc
 | ginger | 10 | rallado |
 | garlic | 10 | rallado |
 | canola_oil | 25 | para la sartén |
-| brown_sugar | 90 | bien apretado |
-| fish_sauce | 48 | en la sección asiática del súper |
+| brown_sugar | 90 | estándar, bien apretado |
+| fish_sauce | 48 | estándar, en la sección asiática del súper |
+| honey | 75 | alternativa |
+| soy_sauce | 48 | alternativa |
+| rice_wine_vinegar | 15 | alternativa |
 | cucumber_lebanese | 160 | en bastones |
 | carrot | 150 | rallada |
 
@@ -35,13 +39,23 @@ Cocina de gas. Entre paréntesis: fuego y temporizador. El arroz se hace solo mi
    - Consejo: lo cuece el vapor; cada vez que miras se escapa. Al final inclina la olla: si aún corre agua por el fondo, tapa 3 min más.
 3. **Reposa el arroz** (sin fuego, 10 min). Fuera del fuego y con la tapa puesta; luego suéltalo con un tenedor.
    - Consejo: si se ha pegado el fondo, el fuego estaba demasiado alto: la próxima vez usa el fuego más pequeño. No rasques lo quemado.
-4. **Prepáralo todo** (sin fuego). Pica fina 75 g de cebolla, ralla 10 g de jengibre y 10 g de ajo, corta 160 g de pepino en bastones y ralla 150 g de zanahoria. Pon 90 g de azúcar moreno y 48 g de salsa de pescado en un vaso.
+4. **Prepáralo todo** (sin fuego). Pica fina 75 g de cebolla, ralla 10 g de jengibre y 10 g de ajo, corta 160 g de pepino en bastones y ralla 150 g de zanahoria. Pon en un vaso los ingredientes del caramelo de la lista.
    - Consejo: el cerdo se hace en unos 7 min, así que tenlo todo junto al fuego antes de empezar.
 5. **Sofríe los aromáticos** (fuego alto, 2 min). Calienta 25 g de aceite en la sartén grande y sofríe la cebolla, el jengibre y el ajo, removiendo.
 6. **Haz el cerdo** (fuego alto, 3 min). Añade los 500 g de cerdo y desmigájalo con una cuchara de madera hasta que esté blanco por todas partes.
-7. **Carameliza** (fuego alto, 4 min). Echa el azúcar y la salsa de pescado y remueve. Déjalo sin tocar 2 min hasta que se evapore el jugo y el cerdo empiece a agarrarse; remueve, deja 30 s, y repite hasta que esté pegajoso y dorado.
-   - Consejo: no reduzcas el azúcar: es lo que dora el cerdo. Si huele a quemado en vez de a tostado, aparta la sartén del fuego.
-8. **Monta los boles** (sin fuego). Arroz al fondo, el cerdo encima, y el pepino y la zanahoria al lado.
+7. **Carameliza: hierve** (estándar, fuego alto, 1 min). Echa el azúcar y la salsa de pescado, extiende el cerdo y no remuevas. El jugo hierve con burbujas grandes y líquidas; todavía no se dora nada.
+   - Consejo: no reduzcas el azúcar: es lo que dora el cerdo.
+8. **Carameliza: espesa** (estándar, fuego alto, 1 min). Sigue sin remover. Las burbujas se vuelven pequeñas y espesas como de almíbar, el chisporroteo suena más agudo y seco, y el fondo de la sartén empieza a ponerse marrón.
+   - Consejo: guíate por las señales, no por el reloj: si el cerdo suelta mucho jugo puede tardar un minuto más.
+9. **Carameliza: se pega** (estándar, fuego alto, 2 min). Ya no queda líquido y el cerdo se agarra al fondo: despega lo tostado con la cuchara y remueve para envolver la carne, deja 30 s y repite 2 o 3 veces hasta que brille, esté pegajoso y con puntas tostadas.
+   - Consejo: si huele amargo o a quemado, o sale humo, aparta la sartén del fuego enseguida.
+7. **Carameliza: hierve** (alternativa, fuego medio, 2 min). Echa la miel, la soja y el vinagre, extiende el cerdo y no remuevas. El jugo hierve con burbujas grandes y líquidas.
+   - Consejo: fuego medio, no alto: la miel se quema mucho antes que el azúcar.
+8. **Carameliza: espesa** (alternativa, fuego medio, 2 min). Sigue sin remover. Las burbujas se vuelven pequeñas y espesas como de almíbar y el chisporroteo suena más seco.
+   - Consejo: la soja oscurece el cerdo antes de caramelizar: guíate por el líquido que desaparece, no por el color.
+9. **Carameliza: se pega** (alternativa, fuego medio, 1 min). Ya no queda líquido y el cerdo empieza a agarrarse: despega lo tostado, remueve para envolver la carne, deja 20 s y repite 1 o 2 veces hasta que brille y esté pegajoso.
+   - Consejo: la miel pasa de pegajosa a quemada en segundos: al primer olor amargo, fuera del fuego.
+10. **Monta los boles** (sin fuego). Arroz al fondo, el cerdo encima, y el pepino y la zanahoria al lado.
    - Consejo: unos 170 g de arroz cocido por ración. Para el táper, extiende el arroz en un plato para que se enfríe rápido antes de guardarlo.
 
 ## Escalado

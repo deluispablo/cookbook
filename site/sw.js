@@ -1,6 +1,6 @@
 // Offline support: every page, recipe and data file is cached at install and refreshed on each visit.
 // Network first, so edits show as soon as there is a connection; the cache answers when there is none.
-const CACHE = 'cookbook-v4';
+const CACHE = 'cookbook-v5';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'parse.js', 'units.js', 'packs.js', 'nutrition.js', 'week.js',
   'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   '../recipes/README.md', '../data/ingredients.csv', '../data/purchases.csv', '../data/fx.csv'];

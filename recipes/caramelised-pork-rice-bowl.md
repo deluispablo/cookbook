@@ -5,6 +5,7 @@ time: 40 min (20 min hands-on)
 difficulty: medium
 tags: rice, pork, bowl, budget, lunch-box
 equipment: pot, frying pan
+alternative: soy sauce and honey instead of fish sauce and brown sugar
 
 Vietnamese-style pork mince caramelised in the pan with brown sugar and fish sauce, on rice with crunchy cucumber and carrot. Sweet, salty and ready in minutes once the rice is on.
 
@@ -18,8 +19,11 @@ Vietnamese-style pork mince caramelised in the pan with brown sugar and fish sau
 | ginger | 10 | grated |
 | garlic | 10 | grated |
 | canola_oil | 25 | for the pan |
-| brown_sugar | 90 | firmly packed |
-| fish_sauce | 48 |  |
+| brown_sugar | 90 | standard, firmly packed |
+| fish_sauce | 48 | standard |
+| honey | 75 | alternative |
+| soy_sauce | 48 | alternative |
+| rice_wine_vinegar | 15 | alternative |
 | cucumber_lebanese | 160 | in sticks |
 | carrot | 150 | grated |
 
@@ -35,13 +39,23 @@ Gas stove. In brackets: flame and timer. The rice cooks on its own while you do 
    - Tip: steam does the cooking; every peek lets it out. Tilt the pot at the end: if water still runs at the bottom, lid back on for 3 min more.
 3. **Rest the rice** (no heat, 10 min). Off the heat with the lid still on; then fluff it with a fork.
    - Tip: if the bottom caught, the flame was too high: next time use the smallest burner. Don't scrape the burnt layer into the rest.
-4. **Prepare everything** (no heat). Finely dice 75 g onion, grate 10 g ginger and 10 g garlic, cut 160 g cucumber into sticks and grate 150 g carrot. Measure 90 g brown sugar and 48 g fish sauce into a cup.
+4. **Prepare everything** (no heat). Finely dice 75 g onion, grate 10 g ginger and 10 g garlic, cut 160 g cucumber into sticks and grate 150 g carrot. Measure the caramel ingredients from the list into a cup.
    - Tip: the pork cooks in about 7 min, so have everything next to the stove before you start.
 5. **Fry the aromatics** (high flame, 2 min). Heat 25 g oil in the large frying pan and fry the onion, ginger and garlic, stirring.
 6. **Cook the pork** (high flame, 3 min). Add the 500 g of pork and break it up with a wooden spoon until it is white all over.
-7. **Caramelise** (high flame, 4 min). Stir in the sugar and fish sauce. Leave it alone for 2 min until the juices cook off and the pork starts to catch; stir, leave 30 s, and repeat until it is sticky and golden brown.
-   - Tip: don't cut the sugar: it is what browns the pork. If it smells burnt rather than toasty, take the pan off the flame.
-8. **Build the bowls** (no heat). Rice at the bottom, the pork on top, and the cucumber and carrot on the side.
+7. **Caramelise: bubbling** (standard, high flame, 1 min). Stir in the sugar and fish sauce, spread the pork flat and don't stir. The juices boil with big, watery bubbles; nothing browns yet.
+   - Tip: don't cut the sugar: it is what browns the pork.
+8. **Caramelise: thickening** (standard, high flame, 1 min). Keep not stirring. The bubbles turn small and thick like syrup, the sizzle sounds sharper and drier, and the bottom of the pan starts to brown.
+   - Tip: go by the signs, not the clock: with juicy pork this can take a minute more.
+9. **Caramelise: sticking** (standard, high flame, 2 min). No liquid left and the pork catches on the bottom: scrape the brown bits up and toss to coat, leave 30 s, and repeat 2 or 3 times until it is glossy and sticky with toasted edges.
+   - Tip: a bitter or burnt smell, or smoke, means take the pan off the flame at once.
+7. **Caramelise: bubbling** (alternative, medium flame, 2 min). Stir in the honey, soy sauce and vinegar, spread the pork flat and don't stir. The juices boil with big, watery bubbles.
+   - Tip: medium flame, not high: honey burns much faster than sugar.
+8. **Caramelise: thickening** (alternative, medium flame, 2 min). Keep not stirring. The bubbles turn small and thick like syrup and the sizzle sounds drier.
+   - Tip: soy darkens the pork before it caramelises: go by the liquid disappearing, not by the colour.
+9. **Caramelise: sticking** (alternative, medium flame, 1 min). No liquid left and the pork starts to catch: scrape and toss to coat, leave 20 s, and repeat once or twice until glossy and sticky.
+   - Tip: honey goes from sticky to burnt in seconds: at the first bitter smell, off the flame.
+10. **Build the bowls** (no heat). Rice at the bottom, the pork on top, and the cucumber and carrot on the side.
    - Tip: about 170 g of cooked rice per serving. For lunch boxes, spread the rice on a plate to cool fast before packing.
 
 ## Scaling

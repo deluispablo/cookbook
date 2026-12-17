@@ -45,8 +45,9 @@ def recipe(path, es=False):
         s = fmt(k, v)
         return s.replace(".", ",") if es else s
     money = lambda v: (f"{v * fx:.2f}".replace(".", ",") if es else f"{v:.2f}")
-    # ingredient table rows: | id | grams | note |
-    items = re.findall(r"^\|\s*([a-z0-9_]+)\s*\|\s*([\d.]+)\s*\|", section, re.M)
+    # ingredient table rows: | id | grams | note |; the table is the standard recipe, so rows of its alternative are left out
+    items = [(i, g) for i, g, note in re.findall(r"^\|\s*([a-z0-9_]+)\s*\|\s*([\d.]+)\s*\|([^|\n]*)", section, re.M)
+             if not re.match(r"\s*(?:optional|opcional)?[\s,]*(?:alternative|alternativa)\b", note, re.I)]
     nut = {r["id"]: r for r in rows("ingredients.csv")}
     price = {}  # $/g from the most recent purchase
     for p in sorted(rows("purchases.csv"), key=lambda p: (p["date"], RANK.get(p["receipt"], 2))):

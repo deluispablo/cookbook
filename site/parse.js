@@ -23,7 +23,19 @@ const COLUMNS = {
 const DIFFICULTY = { easy: 'easy', medium: 'medium', hard: 'hard', 'fácil': 'easy', media: 'medium', 'difícil': 'hard' };
 const EQUIPMENT_ES = { 'sartén': 'frying pan', olla: 'pot', horno: 'oven' };
 
-const OPTIONAL = /^\s*(optional|opcional)\b[\s,;:·-]*/i;
+// leading words of an ingredient note or a step bracket: "optional" (the cook can leave it out),
+// "standard" / "alternative" (the recipe's usual way, or its one alternative)
+const MARK = /^\s*(optional|opcional|standard|estándar|alternative|alternativa)(?![\p{L}])[\s,;:·-]*/iu;
+function marks(s = '') {
+  let optional = false, variant = null, m;
+  while ((m = s.match(MARK))) {
+    const w = m[1].toLowerCase();
+    if (w.startsWith('op')) optional = true;
+    else variant = w.startsWith('alt') ? 'alt' : 'std';
+    s = s.slice(m[0].length);
+  }
+  return { rest: s, optional, variant };
+}
 const num = s => parseFloat(String(s).replace(',', '.'));
 const cells = line => line.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
 const listItems = body => body.split('\n').filter(l => /^- /.test(l)).map(l => l.slice(2).trim());
@@ -79,7 +91,7 @@ function parseSteps(body) {
   for (const line of body.split('\n')) {
     const m = line.match(/^(\d+)\.\s+\*\*(.+?)\*\*\s*(?:\(([^)]*)\))?\s*\.?\s*(.*)$/);
     const tip = line.match(/^\s+-\s*(?:Tip|Consejo|Truco):\s*(.*)$/i);
-    if (m) steps.push({ n: +m[1], title: m[2], heat: heatOf(m[3]), secs: secsOf(m[3]), bracket: m[3] || '', text: m[4].trim(), tips: [], optional: OPTIONAL.test(m[3] || '') });
+    if (m) { const k = marks(m[3]); steps.push({ n: +m[1], title: m[2], heat: heatOf(k.rest), secs: secsOf(k.rest), bracket: m[3] || '', text: m[4].trim(), tips: [], optional: k.optional, variant: k.variant }); }
     else if (tip && steps.length) { const x = tip[1].trim(); steps.at(-1).tips.push(x.charAt(0).toUpperCase() + x.slice(1)); }
     else if (!steps.length && line.trim()) intro.push(line.trim());
   }
@@ -114,17 +126,16 @@ function parseNutrition(body) {
 export function parseRecipe(md) {
   const s = split(md.replace(/\r\n/g, '\n'));
   const meta = {};
-  for (const m of s.head.matchAll(/^(servings|raciones|time|tiempo|difficulty|dificultad|tags|etiquetas|equipment|equipo):\s*(.+)$/gm)) meta[m[1]] = m[2].trim();
+  for (const m of s.head.matchAll(/^(servings|raciones|time|tiempo|difficulty|dificultad|tags|etiquetas|equipment|equipo|alternative|alternativa):\s*(.+)$/gm)) meta[m[1]] = m[2].trim();
   const desc = s.head.split(/\n\s*\n/).map(p => p.trim())
-    .find(p => p && !p.startsWith('# ') && !/^(servings|raciones|time|tiempo|difficulty|dificultad|tags|etiquetas|equipment|equipo):/m.test(p)) || '';
+    .find(p => p && !p.startsWith('# ') && !/^(servings|raciones|time|tiempo|difficulty|dificultad|tags|etiquetas|equipment|equipo|alternative|alternativa):/m.test(p)) || '';
   const equip = meta.equipment || meta.equipo;
 
   const ingBody = s.ingredients?.body || '';
   const ingredients = [...ingBody.matchAll(/^\|\s*([a-z0-9_]+)\s*\|\s*([\d.]+)\s*\|\s*(.*?)\s*\|\s*$/gm)]
     .map(m => {
-      // a note that starts with "optional" / "opcional" marks an extra the cook can leave out
-      const opt = m[3].match(OPTIONAL);
-      return { id: m[1], g: num(m[2]), note: opt ? m[3].slice(opt[0].length) : m[3], optional: !!opt };
+      const k = marks(m[3]);
+      return { id: m[1], g: num(m[2]), note: k.rest, optional: k.optional, variant: k.variant };
     });
   const also = ingBody.split('\n').filter(l => l.trim() && !l.startsWith('|')).join(' ').trim();
 
@@ -142,6 +153,8 @@ export function parseRecipe(md) {
     // vessels on the stove at once, in the English vocabulary; null when the recipe doesn't say
     equipment: equip ? equip.split(',').map(t => EQUIPMENT_ES[t.trim().toLowerCase()] || t.trim().toLowerCase()).filter(Boolean) : null,
     desc,
+    // the label of the recipe's one alternative (ingredients and steps marked "alternative"), or ''
+    alternative: meta.alternative || meta.alternativa || '',
     ingredients,
     also,
     stepsIntro: intro,

@@ -109,5 +109,8 @@ export function macrosOf(ingredients, servings, ING, price = {}) {
   return o;
 }
 
-// the recipe as cooked without its optional ingredients and steps
-export const withoutOptional = r => ({ ...r, ingredients: r.ingredients.filter(i => !i.optional), steps: (r.steps || []).filter(s => !s.optional) });
+// the recipe as cooked: optional extras in or out, the standard way or its alternative
+export function asCooked(r, { optional = true, alt = false } = {}) {
+  const keep = x => (optional || !x.optional) && (!x.variant || (x.variant === 'alt') === alt);
+  return { ...r, ingredients: r.ingredients.filter(keep), steps: (r.steps || []).filter(keep) };
+}

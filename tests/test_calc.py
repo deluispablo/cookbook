@@ -33,6 +33,13 @@ class CalcTest(unittest.TestCase):
         self.assertTrue(row.startswith("| **por ración (÷4)** | | 1,48 | 658 |"), row)
         self.assertTrue(row.endswith("| 2,2 |"), row)  # 894 mg sodium = 2.2 g salt
 
+    def test_alternative_rows_left_out(self):
+        md = CARBONARA.read_text(encoding="utf-8").replace("|---|---|---|\n", "|---|---|---|\n| honey | 500 | alternative |\n| honey | 500 | optional, alternativa |\n", 1)
+        with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as f:
+            f.write(md)
+        self.assertEqual(per_serving(run(f.name)), per_serving(run(CARBONARA)))
+        self.assertNotIn("| honey |", run(f.name))
+
 
 if __name__ == "__main__":
     unittest.main()

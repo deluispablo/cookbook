@@ -12,7 +12,7 @@ test('fajitas header and ingredients', () => {
   assert.equal(fajitas.time, '30 min');
   assert.match(fajitas.desc, /^Beef mince with capsicum/);
   assert.equal(fajitas.ingredients.length, 9);
-  assert.deepEqual(fajitas.ingredients[0], { id: 'beef_mince_regular', g: 500, note: '', optional: false });
+  assert.deepEqual(fajitas.ingredients[0], { id: 'beef_mince_regular', g: 500, note: '', optional: false, variant: null });
   assert.match(fajitas.also, /180 ml/);
 });
 
@@ -147,4 +147,35 @@ servings: 4
   assert.deepEqual(r.ingredients.map(i => [i.id, i.note, i.optional]),
     [['chicken_breast', 'in strips', false], ['egg_free_range', 'hard-boiled', true], ['egg_yolk', '', true]]);
   assert.deepEqual(r.steps.map(s => [s.optional, s.heat, s.secs]), [[true, 'medium', 600], [false, 'high', 360], [true, null, null]]);
+});
+
+test('standard and alternative ingredients and steps', () => {
+  const r = parseRecipe(`# X
+
+servings: 4
+alternativa: Soja y miel en vez de salsa de pescado y azúcar
+
+Desc.
+
+## Ingredientes
+
+| ingrediente | g | nota |
+|---|---|---|
+| pork_mince_regular | 500 | |
+| brown_sugar | 90 | estándar, bien apretado |
+| honey | 75 | alternativa |
+| fish_sauce | 48 | standard |
+| egg_free_range | 100 | optional, alternative, fried |
+
+## Pasos
+
+1. **Carameliza** (estándar, fuego alto, 4 min). Texto.
+2. **Carameliza** (alternativa, fuego medio, 5 min). Texto.
+`);
+  assert.equal(r.alternative, 'Soja y miel en vez de salsa de pescado y azúcar');
+  assert.equal(r.desc, 'Desc.');
+  assert.deepEqual(r.ingredients.map(i => [i.id, i.note, i.optional, i.variant]), [
+    ['pork_mince_regular', '', false, null], ['brown_sugar', 'bien apretado', false, 'std'], ['honey', '', false, 'alt'],
+    ['fish_sauce', '', false, 'std'], ['egg_free_range', 'fried', true, 'alt']]);
+  assert.deepEqual(r.steps.map(s => [s.variant, s.heat, s.secs]), [['std', 'high', 240], ['alt', 'medium', 300]]);
 });
