@@ -17,3 +17,4 @@
 | [Teriyaki chicken poke bowl](teriyaki-chicken-poke-bowl.md) | [Poke de pollo teriyaki](es/teriyaki-chicken-poke-bowl.md) |
 | [Chicken salad with salsa rosa](chicken-salad-salsa-rosa.md) | [Ensalada de pollo con salsa rosa](es/chicken-salad-salsa-rosa.md) |
 | [Honey soy chicken salad](honey-soy-chicken-salad.md) | [Ensalada de pollo con miel y soja](es/honey-soy-chicken-salad.md) |
+| [Caramelised pork rice bowl](caramelised-pork-rice-bowl.md) | [Bol de cerdo caramelizado con arroz](es/caramelised-pork-rice-bowl.md) |
