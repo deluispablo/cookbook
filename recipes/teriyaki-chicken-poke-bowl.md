@@ -20,16 +20,16 @@ Chicken thigh glazed in a homemade soy, honey and ginger teriyaki (or a bottled 
 | ginger | 10 | standard, grated |
 | garlic | 10 | standard, grated |
 | cornflour | 5 | standard, to thicken the teriyaki |
-| teriyaki_sauce | 120 | alternative, bottled |
+| teriyaki_sauce | 150 | alternative, bottled |
 | cornflour | 10 | alternative, to coat the chicken |
 | canola_oil | 10 | for the pan |
 | edamame | 200 | from a bag of frozen pods |
 | cucumber_lebanese | 160 | thinly sliced |
 | carrot | 150 | grated |
 | sesame_oil | 10 | to finish |
-| sesame_seeds | 8 | optional, toasted |
+| sesame_seeds | 8 | optional |
 
-Also: 560 ml water for the rice and 60 ml water for the homemade teriyaki or 30 ml for the bottled one (not costed).
+Also: 560 ml water for the rice and 60 ml water for the homemade teriyaki or 40 ml for the bottled one (not costed).
 
 ## Steps
 
@@ -46,15 +46,15 @@ Gas stove. In brackets: flame and timer. The rice (steps 1–3) cooks on its own
 4. **Coat the chicken** (alternative, no heat). Toss the 600 g of chicken with 10 g cornflour until every piece is lightly dusted.
    - Tip: the coating browns better and thickens the bottled sauce, which is thinner than the homemade one.
 5. **Edamame and vegetables** (microwave, 4 min). The frozen edamame pods in a covered bowl with 2 tbsp water, on high; cool under the tap and pop the beans out. Thinly slice 160 g cucumber and grate 150 g carrot.
-6. **Toast the sesame** (optional, medium flame, 2 min). Toast 8 g sesame seeds in the dry frying pan, stirring, until golden, and tip them onto a plate.
-   - Tip: they go from golden to burnt in seconds: take them off as soon as they smell toasty.
-7. **Brown the chicken** (high flame, 8 min). Heat 10 g oil in the large frying pan and cook the 600 g of chicken in one layer, turning once, until golden and cooked through.
+6. **Brown the chicken** (high flame, 8 min). Heat 10 g oil in the large frying pan and cook the 600 g of chicken in one layer, turning once, until golden and cooked through.
    - Tip: leave it alone for the first 3 min so it browns; cut the biggest piece to check it is white all through.
-8. **Glaze** (standard, medium flame, 3 min). Pour in the sauce and let it bubble, stirring, until thick and glossy and coating the chicken.
+7. **Glaze** (standard, medium flame, 3 min). Pour in the sauce and let it bubble, stirring, until thick and glossy and coating the chicken.
    - Tip: honey burns fast: if the sauce darkens too quickly, lower the flame.
-8. **Glaze** (alternative, medium flame, 2 min). Pour in 120 g teriyaki sauce and 30 ml water and let it bubble, stirring, until thick and glossy and coating the chicken.
-   - Tip: bottled sauce is sugary and catches fast: if it darkens, lower the flame.
-9. **Build the bowls** (no heat). Rice at the bottom, then the chicken with its glaze, edamame, cucumber and carrot; finish with 10 g sesame oil drizzled over and the toasted sesame seeds.
+7. **Glaze** (alternative, medium flame, 2 min). Pour in 150 g teriyaki sauce and 40 ml water and let it bubble, stirring, until thick and glossy and coating the chicken.
+   - Tip: bottled sauce is sugary and catches fast: if it darkens, lower the flame. Pour in two thirds first and taste: brands differ in salt.
+8. **Add the sesame** (optional, medium flame, 1 min). Scatter 8 g sesame seeds over the glazed chicken and keep stirring so they stick to the sauce.
+   - Tip: if the glaze gets too thick, add a splash of water.
+9. **Build the bowls** (no heat). Rice at the bottom, then the chicken with its glaze, edamame, cucumber and carrot; finish with 10 g sesame oil drizzled over.
    - Tip: about 170 g of cooked rice per serving. For lunch boxes, spread the rice on a plate to cool fast before packing.
 
 ## Scaling
@@ -105,5 +105,5 @@ pack: cucumber and carrot in a separate small container so they stay crunchy
 
 - Chicken poke and teriyaki meal-prep bowls (soy-honey-ginger glaze thickened with cornflour, rice, edamame, cucumber, carrot): https://simplymadeeats.com/18921/chicken-poke-bowls/ , https://averiecooks.com/30-minute-chicken-poke-bowls , https://therecipecritic.com/teriyaki-chicken-meal-prep-bowls/
 - Rice by absorption (1 cup rice to 1.5 cups water, no rinsing, low flame 13 min with the lid on, 10 min rest, don't lift the lid): https://www.recipetineats.com/how-to-cook-rice/ , https://www.omnicalculator.com/food/rice-water-ratio
-- Bottled teriyaki with chicken (thighs dusted with about 1 tbsp cornflour, sauce added at the end and bubbled until thick; amount of sauce is our estimate, about 100 ml for 600 g): https://skinnyspatula.com/teriyaki-chicken-stir-fry/ , https://www.lovefood.com/recipes/60044/teriyaki-chicken-recipe
+- Bottled teriyaki with chicken (thighs dusted with about 1 tbsp cornflour, sauce added at the end and bubbled until thick; amount of sauce is our estimate, about 125 ml for 600 g): https://skinnyspatula.com/teriyaki-chicken-stir-fry/ , https://www.lovefood.com/recipes/60044/teriyaki-chicken-recipe
 - Cooked rice keeps 2 days in the fridge; reheat once until steaming hot — https://www.foodauthority.nsw.gov.au/node/23948

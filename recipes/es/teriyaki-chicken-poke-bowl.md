@@ -20,16 +20,16 @@ Contramuslo de pollo glaseado con un teriyaki casero de soja, miel y jengibre (o
 | ginger | 10 | estándar, rallado |
 | garlic | 10 | estándar, rallado |
 | cornflour | 5 | estándar, para espesar el teriyaki |
-| teriyaki_sauce | 120 | alternativa, de bote (Kikkoman o similar) |
+| teriyaki_sauce | 150 | alternativa, de bote (Kikkoman o similar) |
 | cornflour | 10 | alternativa, para rebozar el pollo |
 | canola_oil | 10 | para la sartén |
 | edamame | 200 | de una bolsa de vainas congeladas |
 | cucumber_lebanese | 160 | en rodajas finas |
 | carrot | 150 | ralladas |
 | sesame_oil | 10 | para terminar |
-| sesame_seeds | 8 | opcional, tostado |
+| sesame_seeds | 8 | opcional |
 
-Además: 560 ml de agua para el arroz y 60 ml de agua para el teriyaki casero o 30 ml para el de bote (sin contar).
+Además: 560 ml de agua para el arroz y 60 ml de agua para el teriyaki casero o 40 ml para el de bote (sin contar).
 
 ## Pasos
 
@@ -46,15 +46,15 @@ Cocina de gas. Entre paréntesis: fuego y temporizador. El arroz (pasos 1–3) s
 4. **Reboza el pollo** (alternativa, sin fuego). Mezcla los 600 g de pollo con 10 g de maicena hasta que todos los trozos queden ligeramente cubiertos.
    - Consejo: el rebozado se dora mejor y espesa la salsa de bote, que es más líquida que la casera.
 5. **Edamame y verduras** (microondas, 4 min). Las vainas de edamame congeladas en un bol tapado con 2 cdas de agua, a máxima potencia; enfríalas bajo el grifo y saca las habas. Corta en rodajas finas 160 g de pepino y ralla 150 g de zanahoria.
-6. **Tuesta el sésamo** (opcional, fuego medio, 2 min). Tuesta 8 g de sésamo en la sartén sin aceite, removiendo, hasta que esté dorado, y pásalo a un plato.
-   - Consejo: pasa de dorado a quemado en segundos: retíralo en cuanto huela a tostado.
-7. **Dora el pollo** (fuego alto, 8 min). Calienta 10 g de aceite en la sartén grande y haz los 600 g de pollo en una sola capa, dándole la vuelta una vez, hasta que esté dorado y hecho por dentro.
+6. **Dora el pollo** (fuego alto, 8 min). Calienta 10 g de aceite en la sartén grande y haz los 600 g de pollo en una sola capa, dándole la vuelta una vez, hasta que esté dorado y hecho por dentro.
    - Consejo: no lo toques los 3 primeros minutos para que se dore; abre el trozo más grande para ver que está blanco por dentro.
-8. **Glasea** (estándar, fuego medio, 3 min). Echa la salsa y deja que burbujee, removiendo, hasta que espese, brille y envuelva el pollo.
+7. **Glasea** (estándar, fuego medio, 3 min). Echa la salsa y deja que burbujee, removiendo, hasta que espese, brille y envuelva el pollo.
    - Consejo: la miel se quema rápido: si la salsa se oscurece demasiado deprisa, baja el fuego.
-8. **Glasea** (alternativa, fuego medio, 2 min). Echa 120 g de salsa teriyaki y 30 ml de agua y deja que burbujee, removiendo, hasta que espese, brille y envuelva el pollo.
-   - Consejo: la salsa de bote lleva mucho azúcar y se pega rápido: si se oscurece, baja el fuego.
-9. **Monta los boles** (sin fuego). Arroz al fondo, y encima el pollo con su glaseado, el edamame, el pepino y la zanahoria; termina con 10 g de aceite de sésamo y el sésamo tostado por encima.
+7. **Glasea** (alternativa, fuego medio, 2 min). Echa 150 g de salsa teriyaki y 40 ml de agua y deja que burbujee, removiendo, hasta que espese, brille y envuelva el pollo.
+   - Consejo: la salsa de bote lleva mucho azúcar y se pega rápido: si se oscurece, baja el fuego. Echa primero dos tercios y prueba: cada marca sala distinto.
+8. **Añade el sésamo** (opcional, fuego medio, 1 min). Esparce 8 g de sésamo sobre el pollo glaseado y sigue removiendo para que se pegue a la salsa.
+   - Consejo: si el glaseado espesa demasiado, añade un chorrito de agua.
+9. **Monta los boles** (sin fuego). Arroz al fondo, y encima el pollo con su glaseado, el edamame, el pepino y la zanahoria; termina con 10 g de aceite de sésamo por encima.
    - Consejo: unos 170 g de arroz cocido por ración. Para el táper, extiende el arroz en un plato para que se enfríe rápido antes de guardarlo.
 
 ## Escalado
@@ -105,5 +105,5 @@ llevar: el pepino y la zanahoria en un táper pequeño aparte para que sigan cru
 
 - Poke de pollo y boles teriyaki (glaseado de soja, miel y jengibre espesado con maicena, arroz, edamame, pepino, zanahoria): https://simplymadeeats.com/18921/chicken-poke-bowls/ , https://averiecooks.com/30-minute-chicken-poke-bowls , https://therecipecritic.com/teriyaki-chicken-meal-prep-bowls/
 - Arroz por absorción (1 taza de arroz por 1,5 de agua, sin lavar, 13 min a fuego bajo con tapa, 10 min de reposo, sin levantar la tapa): https://www.recipetineats.com/how-to-cook-rice/ , https://www.omnicalculator.com/food/rice-water-ratio
-- Pollo con teriyaki de bote (contramuslos rebozados con 1 cda de maicena, salsa al final hasta que espese; la cantidad de salsa es estimación nuestra, unos 100 ml para 600 g): https://skinnyspatula.com/teriyaki-chicken-stir-fry/ , https://www.lovefood.com/recipes/60044/teriyaki-chicken-recipe
+- Pollo con teriyaki de bote (contramuslos rebozados con 1 cda de maicena, salsa al final hasta que espese; la cantidad de salsa es estimación nuestra, unos 125 ml para 600 g): https://skinnyspatula.com/teriyaki-chicken-stir-fry/ , https://www.lovefood.com/recipes/60044/teriyaki-chicken-recipe
 - El arroz cocido aguanta 2 días en la nevera; recalentar una sola vez hasta que humee — https://www.foodauthority.nsw.gov.au/node/23948
