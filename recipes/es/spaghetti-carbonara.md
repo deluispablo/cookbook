@@ -60,7 +60,7 @@ Precios: Coles online (Melbourne 3000), 14/12/2026, convertidos a euros a 0,605 
 | egg_free_range | 102 | 0,68 | 146 | 12,4 | 1,3 | 0,3 | 10,1 | 3,4 | 0,1 | 0,3 |
 | egg_yolk | 34 | 0,68 | 109 | 5,4 | 1,2 | 0,2 | 9,0 | 3,3 | 0,0 | 0,0 |
 | parmesan_block | 100 | 1,94 | 368 | 31,3 | 0,5 | 0,5 | 26,8 | 17,4 | 0,0 | 2,8 |
-| **TOTAL** | | 5,91 | 2631 | 128,8 | 295,2 | 13,2 | 98,9 | 43,6 | 12,1 | 8,9 |
+| **TOTAL** | | 5,92 | 2631 | 128,8 | 295,2 | 13,2 | 98,9 | 43,6 | 12,1 | 8,9 |
 | **por ración (÷4)** | | 1,48 | 658 | 32,2 | 73,8 | 3,3 | 24,7 | 10,9 | 3,0 | 2,2 |
 
 Nutrición: etiquetas de Coles, salvo las yemas (valores genéricos). Yemas valoradas como huevo entero (las claras no se usan). No incluye la sal del agua de la pasta. Sal = sodio × 2,5.

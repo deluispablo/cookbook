@@ -56,13 +56,13 @@ Prices: Coles online (Melbourne 3000) 2026-12-14. Generated with `python3 calc.p
 <!-- calc -->
 | ingredient | g | cost $ | kcal | protein | carbs | sugars | fat | sat_fat | fibre | sodium_mg |
 |---|---|---|---|---|---|---|---|---|---|---|
-| potato_washed | 700 | 1.75 | 539 | 14.0 | 107.8 | 5.6 | 0.7 | 0.2 | 14.7 | 42 |
-| egg_free_range | 306 | 3.35 | 438 | 37.3 | 4.0 | 0.9 | 30.3 | 10.1 | 0.3 | 416 |
-| brown_onion | 150 | 0.63 | 54 | 1.6 | 11.4 | 6.3 | 0.1 | 0.1 | 2.5 | 6 |
+| potato_washed | 700 | 1.40 | 539 | 14.0 | 107.8 | 5.6 | 0.7 | 0.2 | 14.7 | 42 |
+| egg_free_range | 306 | 3.39 | 438 | 37.3 | 4.0 | 0.9 | 30.3 | 10.1 | 0.3 | 416 |
+| brown_onion | 150 | 0.60 | 54 | 1.6 | 11.4 | 6.3 | 0.1 | 0.1 | 2.5 | 6 |
 | canola_oil | 50 | 0.16 | 442 | 0.0 | 0.0 | 0.0 | 50.0 | 3.6 | 0.0 | 0 |
 | table_salt | 6 | 0.01 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 2325 |
-| **TOTAL** | | 5.90 | 1473 | 53.0 | 123.2 | 12.8 | 81.1 | 14.0 | 17.6 | 2790 |
-| **per serving (÷4)** | | 1.48 | 368 | 13.2 | 30.8 | 3.2 | 20.3 | 3.5 | 4.4 | 697 |
+| **TOTAL** | | 5.56 | 1473 | 53.0 | 123.2 | 12.8 | 81.1 | 14.0 | 17.6 | 2790 |
+| **per serving (÷4)** | | 1.39 | 368 | 13.2 | 30.8 | 3.2 | 20.3 | 3.5 | 4.4 | 697 |
 
 Nutrition: Coles labels for eggs and oil; potato, onion and salt generic. Salt price estimated.
 <!-- /calc -->

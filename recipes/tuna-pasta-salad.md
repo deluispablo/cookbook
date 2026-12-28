@@ -58,7 +58,7 @@ Prices: Coles online (Melbourne 3000) 2026-12-14. Generated with `python3 calc.p
 <!-- calc -->
 | ingredient | g | cost $ | kcal | protein | carbs | sugars | fat | sat_fat | fibre | sodium_mg |
 |---|---|---|---|---|---|---|---|---|---|---|
-| pasta_spirals | 400 | 1.84 | 1464 | 50.0 | 288.0 | 10.0 | 8.0 | 2.0 | 12.0 | 120 |
+| pasta_spirals | 400 | 1.60 | 1464 | 50.0 | 288.0 | 10.0 | 8.0 | 2.0 | 12.0 | 120 |
 | tuna_springwater | 300 | 3.30 | 270 | 61.8 | 1.5 | 0.0 | 1.5 | 0.5 | 0.0 | 960 |
 | corn_kernels | 270 | 1.51 | 178 | 7.3 | 23.2 | 9.3 | 4.0 | 0.8 | 9.4 | 254 |
 | capsicum_3_colour | 165 | 2.94 | 33 | 2.5 | 3.8 | 3.8 | 0.2 | 0.0 | 3.3 | 3 |
@@ -67,8 +67,8 @@ Prices: Coles online (Melbourne 3000) 2026-12-14. Generated with `python3 calc.p
 | mayonnaise | 90 | 0.57 | 650 | 0.9 | 3.3 | 3.1 | 71.5 | 5.3 | 0.1 | 367 |
 | lemon_juice | 40 | 0.14 | 9 | 0.1 | 2.8 | 1.0 | 0.1 | 0.0 | 0.1 | 0 |
 | table_salt | 3 | 0.00 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 1163 |
-| **TOTAL** | | 11.49 | 2658 | 124.5 | 333.3 | 33.1 | 85.5 | 8.7 | 27.0 | 2874 |
-| **per serving (÷4)** | | 2.87 | 664 | 31.1 | 83.3 | 8.3 | 21.4 | 2.2 | 6.8 | 718 |
+| **TOTAL** | | 11.25 | 2658 | 124.5 | 333.3 | 33.1 | 85.5 | 8.7 | 27.0 | 2874 |
+| **per serving (÷4)** | | 2.81 | 664 | 31.1 | 83.3 | 8.3 | 21.4 | 2.2 | 6.8 | 718 |
 
 Nutrition: Coles labels, except cucumber, red onion and lemon (generic). Tuna and corn priced and counted drained. Pasta-water salt not counted.
 <!-- /calc -->

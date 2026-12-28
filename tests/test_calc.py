@@ -21,7 +21,7 @@ def per_serving(output):
 
 class CalcTest(unittest.TestCase):
     def test_en_unchanged(self):
-        self.assertIn("| 2.44 | 658 |", per_serving(run(CARBONARA)))
+        self.assertIn("| 2.45 | 658 |", per_serving(run(CARBONARA)))
 
     def test_es_per_serving(self):
         md = CARBONARA.read_text(encoding="utf-8").replace("## Ingredients", "## Ingredientes")

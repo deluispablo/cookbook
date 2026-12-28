@@ -62,17 +62,17 @@ Prices: Coles online (Melbourne 3000) 2026-12-14. Generated with `python3 calc.p
 <!-- calc -->
 | ingredient | g | cost $ | kcal | protein | carbs | sugars | fat | sat_fat | fibre | sodium_mg |
 |---|---|---|---|---|---|---|---|---|---|---|
-| beef_mince_regular | 500 | 7.50 | 1190 | 91.5 | 4.5 | 0.5 | 90.0 | 44.8 | 3.0 | 313 |
+| beef_mince_regular | 500 | 7.70 | 1190 | 91.5 | 4.5 | 0.5 | 90.0 | 44.8 | 3.0 | 313 |
 | capsicum_3_colour | 330 | 5.87 | 66 | 5.0 | 7.6 | 7.6 | 0.3 | 0.0 | 6.6 | 7 |
-| brown_onion | 180 | 0.76 | 65 | 2.0 | 13.7 | 7.6 | 0.2 | 0.1 | 3.1 | 7 |
-| garlic | 10 | 0.33 | 15 | 0.6 | 3.1 | 0.1 | 0.1 | 0.0 | 0.2 | 2 |
+| brown_onion | 180 | 0.72 | 65 | 2.0 | 13.7 | 7.6 | 0.2 | 0.1 | 3.1 | 7 |
+| garlic | 10 | 0.25 | 15 | 0.6 | 3.1 | 0.1 | 0.1 | 0.0 | 0.2 | 2 |
 | canola_oil | 10 | 0.03 | 88 | 0.0 | 0.0 | 0.0 | 10.0 | 0.7 | 0.0 | 0 |
 | oep_taco_spice_mix | 30 | 2.50 | 83 | 2.2 | 15.1 | 10.0 | 1.0 | 0.1 | 2.0 | 1986 |
 | oep_tortillas_regular | 320 | 3.25 | 1040 | 25.6 | 177.6 | 5.1 | 23.4 | 4.5 | 6.4 | 1910 |
 | oep_taco_sauce_hot | 60 | 1.15 | 26 | 0.7 | 5.3 | 2.7 | 0.3 | 0.0 | 0.8 | 243 |
 | grated_cheese | 60 | 0.86 | 249 | 14.8 | 0.1 | 0.1 | 21.2 | 15.2 | 0.2 | 405 |
-| **TOTAL** | | 22.25 | 2822 | 142.4 | 227.0 | 33.5 | 146.4 | 65.4 | 22.3 | 4873 |
-| **per serving (÷4)** | | 5.56 | 706 | 35.6 | 56.7 | 8.4 | 36.6 | 16.3 | 5.6 | 1218 |
+| **TOTAL** | | 22.34 | 2822 | 142.4 | 227.0 | 33.5 | 146.4 | 65.4 | 22.3 | 4873 |
+| **per serving (÷4)** | | 5.58 | 706 | 35.6 | 56.7 | 8.4 | 36.6 | 16.3 | 5.6 | 1218 |
 
 Nutrition: Coles labels, except onion and garlic (generic). Oil and cheese prices from Coles online; the rest match the receipt.
 <!-- /calc -->

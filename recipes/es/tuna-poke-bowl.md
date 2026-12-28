@@ -63,7 +63,7 @@ Precios: Coles online (Melbourne 3000), 14/12/2026, convertidos a euros a 0,605 
 |---|---|---|---|---|---|---|---|---|---|---|
 | white_rice | 300 | 0,54 | 1131 | 21,0 | 231,0 | 3,0 | 7,5 | 1,5 | 3,0 | 0,0 |
 | tuna_springwater | 300 | 2,00 | 270 | 61,8 | 1,5 | 0,0 | 1,5 | 0,5 | 0,0 | 2,4 |
-| egg_free_range | 204 | 1,35 | 292 | 24,9 | 2,7 | 0,6 | 20,2 | 6,7 | 0,2 | 0,7 |
+| egg_free_range | 204 | 1,37 | 292 | 24,9 | 2,7 | 0,6 | 20,2 | 6,7 | 0,2 | 0,7 |
 | edamame | 200 | 2,36 | 248 | 26,2 | 21,0 | 2,0 | 10,0 | 2,0 | 10,4 | 0,0 |
 | cucumber_lebanese | 160 | 0,47 | 24 | 1,0 | 5,0 | 2,7 | 0,2 | 0,1 | 0,8 | 0,0 |
 | carrot | 150 | 0,15 | 62 | 1,4 | 10,2 | 7,0 | 0,3 | 0,1 | 4,2 | 0,3 |
@@ -73,7 +73,7 @@ Precios: Coles online (Melbourne 3000), 14/12/2026, convertidos a euros a 0,605 
 | lemon_juice | 20 | 0,04 | 4 | 0,1 | 1,4 | 0,5 | 0,0 | 0,0 | 0,1 | 0,0 |
 | mayonnaise | 60 | 0,23 | 433 | 0,6 | 2,2 | 2,1 | 47,6 | 3,5 | 0,1 | 0,6 |
 | sriracha | 15 | 0,08 | 15 | 0,1 | 3,5 | 2,7 | 0,0 | 0,0 | 0,0 | 0,6 |
-| **TOTAL** | | 7,79 | 2632 | 140,6 | 289,0 | 29,1 | 97,4 | 15,8 | 18,7 | 10,6 |
+| **TOTAL** | | 7,81 | 2632 | 140,6 | 289,0 | 29,1 | 97,4 | 15,8 | 18,7 | 10,6 |
 | **por ración (÷4)** | | 1,95 | 658 | 35,2 | 72,3 | 7,3 | 24,3 | 4,0 | 4,7 | 2,6 |
 
 Nutrición: etiquetas de Coles, salvo pepino, zanahoria, limón y aceite de sésamo (valores genéricos). Atún escurrido, edamame desgranado. Sal = sodio × 2,5.

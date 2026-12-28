@@ -66,7 +66,7 @@ Precios: Coles online (Melbourne 3000), 14/12/2026, convertidos a euros a 0,605 
 <!-- calc -->
 | ingrediente | g | coste € | kcal | proteínas | hidratos | azúcares | grasas | saturadas | fibra | sal g |
 |---|---|---|---|---|---|---|---|---|---|---|
-| pasta_spirals | 400 | 1,11 | 1464 | 50,0 | 288,0 | 10,0 | 8,0 | 2,0 | 12,0 | 0,3 |
+| pasta_spirals | 400 | 0,97 | 1464 | 50,0 | 288,0 | 10,0 | 8,0 | 2,0 | 12,0 | 0,3 |
 | chicken_breast | 400 | 2,66 | 480 | 90,0 | 0,0 | 0,0 | 10,4 | 2,2 | 0,0 | 0,5 |
 | canola_oil | 55 | 0,11 | 487 | 0,0 | 0,0 | 0,0 | 55,0 | 4,0 | 0,0 | 0,0 |
 | dried_oregano | 3 | 0,36 | 8 | 0,3 | 0,8 | 0,1 | 0,1 | 0,0 | 1,3 | 0,0 |
@@ -76,10 +76,10 @@ Precios: Coles online (Melbourne 3000), 14/12/2026, convertidos a euros a 0,605 
 | kalamata_olives | 90 | 0,91 | 205 | 1,3 | 0,5 | 0,1 | 21,6 | 4,1 | 3,9 | 3,6 |
 | feta | 120 | 1,09 | 287 | 12,1 | 3,8 | 3,0 | 25,1 | 11,0 | 0,1 | 4,3 |
 | red_wine_vinegar | 30 | 0,07 | 6 | 0,0 | 0,1 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 |
-| garlic | 5 | 0,10 | 7 | 0,3 | 1,5 | 0,1 | 0,0 | 0,0 | 0,1 | 0,0 |
+| garlic | 5 | 0,08 | 7 | 0,3 | 1,5 | 0,1 | 0,0 | 0,0 | 0,1 | 0,0 |
 | table_salt | 4 | 0,00 | 0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 3,9 |
-| **TOTAL** | | 8,96 | 3043 | 158,1 | 312,1 | 25,6 | 121,0 | 23,7 | 22,4 | 12,5 |
-| **por ración (÷4)** | | 2,24 | 761 | 39,5 | 78,0 | 6,4 | 30,2 | 5,9 | 5,6 | 3,1 |
+| **TOTAL** | | 8,79 | 3043 | 158,1 | 312,1 | 25,6 | 121,0 | 23,7 | 22,4 | 12,5 |
+| **por ración (÷4)** | | 2,20 | 761 | 39,5 | 78,0 | 6,4 | 30,2 | 5,9 | 5,6 | 3,1 |
 
 Nutrición: etiquetas de Coles, salvo pollo, verduras, limón, vinagre y orégano (valores genéricos). Aceitunas, escurridas. No incluye la sal del agua de la pasta. Sal = sodio × 2,5.
 <!-- /calc -->

@@ -73,7 +73,7 @@ Precios: Coles online (Melbourne 3000), 14/12/2026, convertidos a euros a 0,605 
 | soy_sauce | 60 | 0,42 | 47 | 5,4 | 3,5 | 0,3 | 0,0 | 0,0 | 0,0 | 8,9 |
 | honey | 40 | 0,45 | 135 | 0,1 | 33,2 | 33,0 | 0,0 | 0,0 | 0,0 | 0,0 |
 | ginger | 10 | 0,20 | 8 | 0,2 | 1,6 | 0,2 | 0,1 | 0,0 | 0,2 | 0,0 |
-| garlic | 10 | 0,20 | 15 | 0,6 | 3,1 | 0,1 | 0,1 | 0,0 | 0,2 | 0,0 |
+| garlic | 10 | 0,15 | 15 | 0,6 | 3,1 | 0,1 | 0,1 | 0,0 | 0,2 | 0,0 |
 | cornflour | 5 | 0,01 | 18 | 0,0 | 4,4 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 |
 | canola_oil | 10 | 0,02 | 88 | 0,0 | 0,0 | 0,0 | 10,0 | 0,7 | 0,0 | 0,0 |
 | edamame | 200 | 2,36 | 248 | 26,2 | 21,0 | 2,0 | 10,0 | 2,0 | 10,4 | 0,0 |
@@ -81,8 +81,8 @@ Precios: Coles online (Melbourne 3000), 14/12/2026, convertidos a euros a 0,605 
 | carrot | 150 | 0,15 | 62 | 1,4 | 10,2 | 7,0 | 0,3 | 0,1 | 4,2 | 0,3 |
 | sesame_oil | 10 | 0,18 | 88 | 0,0 | 0,0 | 0,0 | 10,0 | 1,4 | 0,0 | 0,0 |
 | sesame_seeds | 8 | 0,09 | 46 | 1,4 | 0,9 | 0,0 | 4,0 | 0,6 | 0,9 | 0,0 |
-| **TOTAL** | | 10,36 | 2636 | 175,6 | 313,9 | 48,4 | 66,7 | 12,6 | 19,8 | 10,6 |
-| **por ración (÷4)** | | 2,59 | 659 | 43,9 | 78,5 | 12,1 | 16,7 | 3,2 | 4,9 | 2,7 |
+| **TOTAL** | | 10,31 | 2636 | 175,6 | 313,9 | 48,4 | 66,7 | 12,6 | 19,8 | 10,6 |
+| **por ración (÷4)** | | 2,58 | 659 | 43,9 | 78,5 | 12,1 | 16,7 | 3,2 | 4,9 | 2,7 |
 
 Nutrición: etiquetas de Coles, salvo pollo, pepino, zanahoria, jengibre, ajo, aceite de sésamo, sésamo y salsa teriyaki de bote (valores genéricos; los dos últimos con precio estimado). Edamame desgranado. Sal = sodio × 2,5.
 <!-- /calc -->

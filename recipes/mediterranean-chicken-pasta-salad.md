@@ -66,7 +66,7 @@ Prices: Coles online (Melbourne 3000) 2026-12-14; red wine vinegar and oregano e
 <!-- calc -->
 | ingredient | g | cost $ | kcal | protein | carbs | sugars | fat | sat_fat | fibre | sodium_mg |
 |---|---|---|---|---|---|---|---|---|---|---|
-| pasta_spirals | 400 | 1.84 | 1464 | 50.0 | 288.0 | 10.0 | 8.0 | 2.0 | 12.0 | 120 |
+| pasta_spirals | 400 | 1.60 | 1464 | 50.0 | 288.0 | 10.0 | 8.0 | 2.0 | 12.0 | 120 |
 | chicken_breast | 400 | 4.40 | 480 | 90.0 | 0.0 | 0.0 | 10.4 | 2.2 | 0.0 | 180 |
 | canola_oil | 55 | 0.18 | 487 | 0.0 | 0.0 | 0.0 | 55.0 | 4.0 | 0.0 | 0 |
 | dried_oregano | 3 | 0.60 | 8 | 0.3 | 0.8 | 0.1 | 0.1 | 0.0 | 1.3 | 1 |
@@ -76,10 +76,10 @@ Prices: Coles online (Melbourne 3000) 2026-12-14; red wine vinegar and oregano e
 | kalamata_olives | 90 | 1.50 | 205 | 1.3 | 0.5 | 0.1 | 21.6 | 4.1 | 3.9 | 1440 |
 | feta | 120 | 1.80 | 287 | 12.1 | 3.8 | 3.0 | 25.1 | 11.0 | 0.1 | 1704 |
 | red_wine_vinegar | 30 | 0.12 | 6 | 0.0 | 0.1 | 0.0 | 0.0 | 0.0 | 0.0 | 2 |
-| garlic | 5 | 0.17 | 7 | 0.3 | 1.5 | 0.1 | 0.0 | 0.0 | 0.1 | 1 |
+| garlic | 5 | 0.13 | 7 | 0.3 | 1.5 | 0.1 | 0.0 | 0.0 | 0.1 | 1 |
 | table_salt | 4 | 0.01 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 1550 |
-| **TOTAL** | | 14.81 | 3043 | 158.1 | 312.1 | 25.6 | 121.0 | 23.7 | 22.4 | 5017 |
-| **per serving (÷4)** | | 3.70 | 761 | 39.5 | 78.0 | 6.4 | 30.2 | 5.9 | 5.6 | 1254 |
+| **TOTAL** | | 14.53 | 3043 | 158.1 | 312.1 | 25.6 | 121.0 | 23.7 | 22.4 | 5017 |
+| **per serving (÷4)** | | 3.63 | 761 | 39.5 | 78.0 | 6.4 | 30.2 | 5.9 | 5.6 | 1254 |
 
 Nutrition: Coles labels, except chicken, vegetables, lemon, vinegar and oregano (generic). Olives priced and counted drained. Pasta-water salt not counted.
 <!-- /calc -->

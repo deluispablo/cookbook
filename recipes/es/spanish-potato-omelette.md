@@ -56,13 +56,13 @@ Precios: Coles online (Melbourne 3000), 14/12/2026, convertidos a euros a 0,605 
 <!-- calc -->
 | ingrediente | g | coste € | kcal | proteínas | hidratos | azúcares | grasas | saturadas | fibra | sal g |
 |---|---|---|---|---|---|---|---|---|---|---|
-| potato_washed | 700 | 1,06 | 539 | 14,0 | 107,8 | 5,6 | 0,7 | 0,2 | 14,7 | 0,1 |
-| egg_free_range | 306 | 2,03 | 438 | 37,3 | 4,0 | 0,9 | 30,3 | 10,1 | 0,3 | 1,0 |
-| brown_onion | 150 | 0,38 | 54 | 1,6 | 11,4 | 6,3 | 0,1 | 0,1 | 2,5 | 0,0 |
+| potato_washed | 700 | 0,85 | 539 | 14,0 | 107,8 | 5,6 | 0,7 | 0,2 | 14,7 | 0,1 |
+| egg_free_range | 306 | 2,05 | 438 | 37,3 | 4,0 | 0,9 | 30,3 | 10,1 | 0,3 | 1,0 |
+| brown_onion | 150 | 0,36 | 54 | 1,6 | 11,4 | 6,3 | 0,1 | 0,1 | 2,5 | 0,0 |
 | canola_oil | 50 | 0,10 | 442 | 0,0 | 0,0 | 0,0 | 50,0 | 3,6 | 0,0 | 0,0 |
 | table_salt | 6 | 0,01 | 0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 5,8 |
-| **TOTAL** | | 3,57 | 1473 | 53,0 | 123,2 | 12,8 | 81,1 | 14,0 | 17,6 | 7,0 |
-| **por ración (÷4)** | | 0,89 | 368 | 13,2 | 30,8 | 3,2 | 20,3 | 3,5 | 4,4 | 1,7 |
+| **TOTAL** | | 3,36 | 1473 | 53,0 | 123,2 | 12,8 | 81,1 | 14,0 | 17,6 | 7,0 |
+| **por ración (÷4)** | | 0,84 | 368 | 13,2 | 30,8 | 3,2 | 20,3 | 3,5 | 4,4 | 1,7 |
 
 Nutrición: etiquetas de Coles para huevos y aceite; patata, cebolla y sal, valores genéricos. Precio de la sal estimado. Sal = sodio × 2,5.
 <!-- /calc -->

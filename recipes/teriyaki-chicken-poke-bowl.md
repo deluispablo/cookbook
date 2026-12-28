@@ -73,7 +73,7 @@ Prices: Coles online (Melbourne 3000) 2026-12-14. Generated with `python3 calc.p
 | soy_sauce | 60 | 0.69 | 47 | 5.4 | 3.5 | 0.3 | 0.0 | 0.0 | 0.0 | 3563 |
 | honey | 40 | 0.74 | 135 | 0.1 | 33.2 | 33.0 | 0.0 | 0.0 | 0.0 | 6 |
 | ginger | 10 | 0.33 | 8 | 0.2 | 1.6 | 0.2 | 0.1 | 0.0 | 0.2 | 1 |
-| garlic | 10 | 0.33 | 15 | 0.6 | 3.1 | 0.1 | 0.1 | 0.0 | 0.2 | 2 |
+| garlic | 10 | 0.25 | 15 | 0.6 | 3.1 | 0.1 | 0.1 | 0.0 | 0.2 | 2 |
 | cornflour | 5 | 0.02 | 18 | 0.0 | 4.4 | 0.0 | 0.0 | 0.0 | 0.0 | 2 |
 | canola_oil | 10 | 0.03 | 88 | 0.0 | 0.0 | 0.0 | 10.0 | 0.7 | 0.0 | 0 |
 | edamame | 200 | 3.90 | 248 | 26.2 | 21.0 | 2.0 | 10.0 | 2.0 | 10.4 | 8 |
@@ -81,8 +81,8 @@ Prices: Coles online (Melbourne 3000) 2026-12-14. Generated with `python3 calc.p
 | carrot | 150 | 0.26 | 62 | 1.4 | 10.2 | 7.0 | 0.3 | 0.1 | 4.2 | 104 |
 | sesame_oil | 10 | 0.29 | 88 | 0.0 | 0.0 | 0.0 | 10.0 | 1.4 | 0.0 | 0 |
 | sesame_seeds | 8 | 0.14 | 46 | 1.4 | 0.9 | 0.0 | 4.0 | 0.6 | 0.9 | 1 |
-| **TOTAL** | | 17.12 | 2636 | 175.6 | 313.9 | 48.4 | 66.7 | 12.6 | 19.8 | 4259 |
-| **per serving (÷4)** | | 4.28 | 659 | 43.9 | 78.5 | 12.1 | 16.7 | 3.2 | 4.9 | 1065 |
+| **TOTAL** | | 17.04 | 2636 | 175.6 | 313.9 | 48.4 | 66.7 | 12.6 | 19.8 | 4259 |
+| **per serving (÷4)** | | 4.26 | 659 | 43.9 | 78.5 | 12.1 | 16.7 | 3.2 | 4.9 | 1065 |
 
 Nutrition: Coles labels, except chicken, cucumber, carrot, ginger, garlic, sesame oil, sesame seeds and bottled teriyaki (generic; the last two with estimated prices). Edamame counted shelled.
 <!-- /calc -->

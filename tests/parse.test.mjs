@@ -50,7 +50,7 @@ test('tortilla medium-low and 20 min', () => {
 
 test('carbonara nutrition per serving', () => {
   const c = parseRecipe(read('recipes/spaghetti-carbonara.md'));
-  assert.equal(c.nutrition.cost, 2.44);
+  assert.equal(c.nutrition.cost, 2.45);
   assert.equal(c.nutrition.kcal, 658);
   assert.equal(c.nutrition.sodium_mg, 894);
   assert.equal(c.nutrition.sat_fat, 10.9);

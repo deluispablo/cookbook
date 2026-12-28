@@ -73,11 +73,11 @@ Precios: tickets y Coles online (Melbourne 3000), 14 y 15/12/2026, convertidos a
 | corn_kernels | 270 | 0,91 | 178 | 7,3 | 23,2 | 9,3 | 4,0 | 0,8 | 9,4 | 0,6 |
 | carrot | 150 | 0,15 | 62 | 1,4 | 10,2 | 7,0 | 0,3 | 0,1 | 4,2 | 0,3 |
 | cucumber_lebanese | 160 | 0,47 | 24 | 1,0 | 5,0 | 2,7 | 0,2 | 0,1 | 0,8 | 0,0 |
-| egg_free_range | 204 | 1,35 | 292 | 24,9 | 2,7 | 0,6 | 20,2 | 6,7 | 0,2 | 0,7 |
+| egg_free_range | 204 | 1,37 | 292 | 24,9 | 2,7 | 0,6 | 20,2 | 6,7 | 0,2 | 0,7 |
 | mayonnaise | 120 | 0,46 | 866 | 1,2 | 4,4 | 4,2 | 95,3 | 7,0 | 0,1 | 1,2 |
 | tomato_sauce | 30 | 0,06 | 35 | 0,3 | 8,0 | 6,7 | 0,1 | 0,1 | 0,3 | 0,4 |
 | lemon_juice | 15 | 0,03 | 3 | 0,1 | 1,0 | 0,4 | 0,0 | 0,0 | 0,0 | 0,0 |
-| **TOTAL** | | 10,31 | 2453 | 176,5 | 67,2 | 43,1 | 156,9 | 19,8 | 22,8 | 6,9 |
+| **TOTAL** | | 10,32 | 2453 | 176,5 | 67,2 | 43,1 | 156,9 | 19,8 | 22,8 | 6,9 |
 | **por ración (÷4)** | | 2,58 | 613 | 44,1 | 16,8 | 10,8 | 39,2 | 4,9 | 5,7 | 1,7 |
 
 Nutrición: etiquetas de Coles, salvo pollo, lechuga, tomate, zanahoria, pepino y limón (valores genéricos). Maíz escurrido. Sal = sodio × 2,5.
