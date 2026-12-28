@@ -20,7 +20,7 @@ Contramuslo de pollo glaseado con un teriyaki casero de soja, miel y jengibre (o
 | ginger | 10 | estándar, rallado |
 | garlic | 10 | estándar, rallado |
 | cornflour | 5 | estándar, para espesar el teriyaki |
-| teriyaki_sauce | 150 | alternativa, de bote (Kikkoman o similar) |
+| teriyaki_sauce | 150 | alternativa, de bote (marinada teriyaki Masterfoods o similar) |
 | cornflour | 10 | alternativa, para rebozar el pollo |
 | canola_oil | 10 | para la sartén |
 | edamame | 200 | de una bolsa de vainas congeladas |
@@ -80,11 +80,11 @@ Precios: Coles online (Melbourne 3000), 14/12/2026, convertidos a euros a 0,605 
 | cucumber_lebanese | 160 | 0,47 | 24 | 1,0 | 5,0 | 2,7 | 0,2 | 0,1 | 0,8 | 0,0 |
 | carrot | 150 | 0,15 | 62 | 1,4 | 10,2 | 7,0 | 0,3 | 0,1 | 4,2 | 0,3 |
 | sesame_oil | 10 | 0,18 | 88 | 0,0 | 0,0 | 0,0 | 10,0 | 1,4 | 0,0 | 0,0 |
-| sesame_seeds | 8 | 0,09 | 46 | 1,4 | 0,9 | 0,0 | 4,0 | 0,6 | 0,9 | 0,0 |
-| **TOTAL** | | 10,31 | 2636 | 175,6 | 313,9 | 48,4 | 66,7 | 12,6 | 19,8 | 10,6 |
+| sesame_seeds | 8 | 0,08 | 46 | 1,4 | 0,9 | 0,0 | 4,0 | 0,6 | 0,9 | 0,0 |
+| **TOTAL** | | 10,30 | 2636 | 175,6 | 313,9 | 48,4 | 66,7 | 12,6 | 19,8 | 10,6 |
 | **por ración (÷4)** | | 2,58 | 659 | 43,9 | 78,5 | 12,1 | 16,7 | 3,2 | 4,9 | 2,7 |
 
-Nutrición: etiquetas de Coles, salvo pollo, pepino, zanahoria, jengibre, ajo, aceite de sésamo, sésamo y salsa teriyaki de bote (valores genéricos; los dos últimos con precio estimado). Edamame desgranado. Sal = sodio × 2,5.
+Nutrición: etiquetas de Coles, salvo pollo, pepino, zanahoria, jengibre, ajo, aceite de sésamo, sésamo y salsa teriyaki de bote (valores genéricos). Edamame desgranado. Sal = sodio × 2,5.
 <!-- /calc -->
 
 ## Sobras

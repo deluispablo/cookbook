@@ -98,8 +98,6 @@ coles-online,2026-12-17,Coles online (Melbourne 3000),brown_sugar,Coles Sugar Br
 2026-12-17-coles,2026-12-17,Coles,brown_onion,BROWN ONIONS PERKG (0.436 kg @ $4.20/kg),436,g,1.83,
 2026-12-17-coles,2026-12-17,Coles,cucumber_lebanese,LEBANESE CUCUMBERS PERKG (0.496 kg @ $4.90/kg),496,g,2.43,
 2026-12-17-coles,2026-12-17,Coles,carrot,PREPACK CARROTS 1KG,1000,g,1.70,
-estimated,2026-12-25,Coles (estimated),teriyaki_sauce,Bottled teriyaki sauce 250 mL ~$4.50 (estimated price; no receipt; 250 ml = 300 g),300,g,4.50,
-estimated,2026-12-25,Coles (estimated),sesame_seeds,Sesame seeds 100 g ~$1.80 (estimated price; no receipt),100,g,1.80,
 2026-12-18-coles,2026-12-18,Coles,arnotts_shapes,ARNOTTS SHAPES BIZZA 170GRAM,170,g,2.00,yes
 2026-12-18-coles,2026-12-18,Coles,primo_bacon_pieces,PRIMO BACON PIECES 300GRAM,300,g,5.00,
 2026-12-18-coles,2026-12-18,Coles,sakata_rice_crackers,SAKATA RICE CRACKERS 80GRAM,80,g,2.50,
@@ -117,7 +115,7 @@ estimated,2026-12-25,Coles (estimated),sesame_seeds,Sesame seeds 100 g ~$1.80 (e
 2026-12-24-coles,2026-12-24,Coles,cabanossi,PRIMO DUO CABANOSSI 40GRAM,40,g,2.70,
 2026-12-24-coles,2026-12-24,Coles,val_verde_cooking_sauce,VAL VERDE COOKING SA 700GRAM,700,g,3.50,
 2026-12-24-coles,2026-12-24,Coles,baby_cucumbers_pickled,ALWAYS FRESH BABY CU 350GRAM,350,g,3.00,yes
-2026-12-24-coles,2026-12-24,Coles,masterfoods_marinade,MASTERFOODS MARINADE 375GRAM (flavour not on receipt),375,g,4.00,
+2026-12-24-coles,2026-12-24,Coles,teriyaki_sauce,MASTERFOODS MARINADE 375GRAM (teriyaki),375,g,4.00,
 2026-12-24-coles,2026-12-24,Coles,heinz_soup,HEINZ SOUP 420GRAM,420,g,2.60,
 2026-12-24-coles,2026-12-24,Coles,tuna_chunks,COLES TUNA CHUNKS IN 95GRAM (2 @ $1.10 each),190,g,2.20,
 2026-12-24-coles,2026-12-24,Coles,tuna_sweet_chilli,COLES TUNA SP CHILLI 95GRAM (2 @ $1.10 each),190,g,2.20,
