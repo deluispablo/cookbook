@@ -19,3 +19,4 @@
 | [Honey soy chicken salad](honey-soy-chicken-salad.md) | [Ensalada de pollo con miel y soja](es/honey-soy-chicken-salad.md) |
 | [Caramelised pork rice bowl](caramelised-pork-rice-bowl.md) | [Bol de cerdo caramelizado con arroz](es/caramelised-pork-rice-bowl.md) |
 | [Beef mince and tomato pasta](beef-mince-tomato-pasta.md) | [Macarrones con carne picada y tomate](es/beef-mince-tomato-pasta.md) |
+| [Creamy zucchini soup](zucchini-soup.md) | [Crema de calabacín](es/zucchini-soup.md) |
